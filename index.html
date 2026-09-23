@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catalog merge — Shopify originals × Odoo push</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* PapaParse 5.4.1, MIT License */
+/* @license
+Papa Parse
+v5.4.1
+https://github.com/mholt/PapaParse
+License: MIT
+*/
+!function(e,t){"function"==typeof define&&define.amd?define([],t):"object"==typeof module&&"undefined"!=typeof exports?module.exports=t():e.Papa=t()}(this,function s(){"use strict";var f="undefined"!=typeof self?self:"undefined"!=typeof window?window:void 0!==f?f:{};var n=!f.document&&!!f.postMessage,o=f.IS_PAPA_WORKER||!1,a={},u=0,b={parse:function(e,t){var r=(t=t||{}).dynamicTyping||!1;J(r)&&(t.dynamicTypingFunction=r,r={});if(t.dynamicTyping=r,t.transform=!!J(t.transform)&&t.transform,t.worker&&b.WORKERS_SUPPORTED){var i=function(){if(!b.WORKERS_SUPPORTED)return!1;var e=(r=f.URL||f.webkitURL||null,i=s.toString(),b.BLOB_URL||(b.BLOB_URL=r.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ","(",i,")();"],{type:"text/javascript"})))),t=new f.Worker(e);var r,i;return t.onmessage=_,t.id=u++,a[t.id]=t}();return i.userStep=t.step,i.userChunk=t.chunk,i.userComplete=t.complete,i.userError=t.error,t.step=J(t.step),t.chunk=J(t.chunk),t.complete=J(t.complete),t.error=J(t.error),delete t.worker,void i.postMessage({input:e,config:t,workerId:i.id})}var n=null;b.NODE_STREAM_INPUT,"string"==typeof e?(e=function(e){if(65279===e.charCodeAt(0))return e.slice(1);return e}(e),n=t.download?new l(t):new p(t)):!0===e.readable&&J(e.read)&&J(e.on)?n=new g(t):(f.File&&e instanceof File||e instanceof Object)&&(n=new c(t));return n.stream(e)},unparse:function(e,t){var n=!1,_=!0,m=",",y="\r\n",s='"',a=s+s,r=!1,i=null,o=!1;!function(){if("object"!=typeof t)return;"string"!=typeof t.delimiter||b.BAD_DELIMITERS.filter(function(e){return-1!==t.delimiter.indexOf(e)}).length||(m=t.delimiter);("boolean"==typeof t.quotes||"function"==typeof t.quotes||Array.isArray(t.quotes))&&(n=t.quotes);"boolean"!=typeof t.skipEmptyLines&&"string"!=typeof t.skipEmptyLines||(r=t.skipEmptyLines);"string"==typeof t.newline&&(y=t.newline);"string"==typeof t.quoteChar&&(s=t.quoteChar);"boolean"==typeof t.header&&(_=t.header);if(Array.isArray(t.columns)){if(0===t.columns.length)throw new Error("Option columns is empty");i=t.columns}void 0!==t.escapeChar&&(a=t.escapeChar+s);("boolean"==typeof t.escapeFormulae||t.escapeFormulae instanceof RegExp)&&(o=t.escapeFormulae instanceof RegExp?t.escapeFormulae:/^[=+\-@\t\r].*$/)}();var u=new RegExp(Q(s),"g");"string"==typeof e&&(e=JSON.parse(e));if(Array.isArray(e)){if(!e.length||Array.isArray(e[0]))return h(null,e,r);if("object"==typeof e[0])return h(i||Object.keys(e[0]),e,r)}else if("object"==typeof e)return"string"==typeof e.data&&(e.data=JSON.parse(e.data)),Array.isArray(e.data)&&(e.fields||(e.fields=e.meta&&e.meta.fields||i),e.fields||(e.fields=Array.isArray(e.data[0])?e.fields:"object"==typeof e.data[0]?Object.keys(e.data[0]):[]),Array.isArray(e.data[0])||"object"==typeof e.data[0]||(e.data=[e.data])),h(e.fields||[],e.data||[],r);throw new Error("Unable to serialize unrecognized input");function h(e,t,r){var i="";"string"==typeof e&&(e=JSON.parse(e)),"string"==typeof t&&(t=JSON.parse(t));var n=Array.isArray(e)&&0<e.length,s=!Array.isArray(t[0]);if(n&&_){for(var a=0;a<e.length;a++)0<a&&(i+=m),i+=v(e[a],a);0<t.length&&(i+=y)}for(var o=0;o<t.length;o++){var u=n?e.length:t[o].length,h=!1,f=n?0===Object.keys(t[o]).length:0===t[o].length;if(r&&!n&&(h="greedy"===r?""===t[o].join("").trim():1===t[o].length&&0===t[o][0].length),"greedy"===r&&n){for(var d=[],l=0;l<u;l++){var c=s?e[l]:l;d.push(t[o][c])}h=""===d.join("").trim()}if(!h){for(var p=0;p<u;p++){0<p&&!f&&(i+=m);var g=n&&s?e[p]:p;i+=v(t[o][g],p)}o<t.length-1&&(!r||0<u&&!f)&&(i+=y)}}return i}function v(e,t){if(null==e)return"";if(e.constructor===Date)return JSON.stringify(e).slice(1,25);var r=!1;o&&"string"==typeof e&&o.test(e)&&(e="'"+e,r=!0);var i=e.toString().replace(u,a);return(r=r||!0===n||"function"==typeof n&&n(e,t)||Array.isArray(n)&&n[t]||function(e,t){for(var r=0;r<t.length;r++)if(-1<e.indexOf(t[r]))return!0;return!1}(i,b.BAD_DELIMITERS)||-1<i.indexOf(m)||" "===i.charAt(0)||" "===i.charAt(i.length-1))?s+i+s:i}}};if(b.RECORD_SEP=String.fromCharCode(30),b.UNIT_SEP=String.fromCharCode(31),b.BYTE_ORDER_MARK="\ufeff",b.BAD_DELIMITERS=["\r","\n",'"',b.BYTE_ORDER_MARK],b.WORKERS_SUPPORTED=!n&&!!f.Worker,b.NODE_STREAM_INPUT=1,b.LocalChunkSize=10485760,b.RemoteChunkSize=5242880,b.DefaultDelimiter=",",b.Parser=E,b.ParserHandle=r,b.NetworkStreamer=l,b.FileStreamer=c,b.StringStreamer=p,b.ReadableStreamStreamer=g,f.jQuery){var d=f.jQuery;d.fn.parse=function(o){var r=o.config||{},u=[];return this.each(function(e){if(!("INPUT"===d(this).prop("tagName").toUpperCase()&&"file"===d(this).attr("type").toLowerCase()&&f.FileReader)||!this.files||0===this.files.length)return!0;for(var t=0;t<this.files.length;t++)u.push({file:this.files[t],inputElem:this,instanceConfig:d.extend({},r)})}),e(),this;function e(){if(0!==u.length){var e,t,r,i,n=u[0];if(J(o.before)){var s=o.before(n.file,n.inputElem);if("object"==typeof s){if("abort"===s.action)return e="AbortError",t=n.file,r=n.inputElem,i=s.reason,void(J(o.error)&&o.error({name:e},t,r,i));if("skip"===s.action)return void h();"object"==typeof s.config&&(n.instanceConfig=d.extend(n.instanceConfig,s.config))}else if("skip"===s)return void h()}var a=n.instanceConfig.complete;n.instanceConfig.complete=function(e){J(a)&&a(e,n.file,n.inputElem),h()},b.parse(n.file,n.instanceConfig)}else J(o.complete)&&o.complete()}function h(){u.splice(0,1),e()}}}function h(e){this._handle=null,this._finished=!1,this._completed=!1,this._halted=!1,this._input=null,this._baseIndex=0,this._partialLine="",this._rowCount=0,this._start=0,this._nextChunk=null,this.isFirstChunk=!0,this._completeResults={data:[],errors:[],meta:{}},function(e){var t=w(e);t.chunkSize=parseInt(t.chunkSize),e.step||e.chunk||(t.chunkSize=null);this._handle=new r(t),(this._handle.streamer=this)._config=t}.call(this,e),this.parseChunk=function(e,t){if(this.isFirstChunk&&J(this._config.beforeFirstChunk)){var r=this._config.beforeFirstChunk(e);void 0!==r&&(e=r)}this.isFirstChunk=!1,this._halted=!1;var i=this._partialLine+e;this._partialLine="";var n=this._handle.parse(i,this._baseIndex,!this._finished);if(!this._handle.paused()&&!this._handle.aborted()){var s=n.meta.cursor;this._finished||(this._partialLine=i.substring(s-this._baseIndex),this._baseIndex=s),n&&n.data&&(this._rowCount+=n.data.length);var a=this._finished||this._config.preview&&this._rowCount>=this._config.preview;if(o)f.postMessage({results:n,workerId:b.WORKER_ID,finished:a});else if(J(this._config.chunk)&&!t){if(this._config.chunk(n,this._handle),this._handle.paused()||this._handle.aborted())return void(this._halted=!0);n=void 0,this._completeResults=void 0}return this._config.step||this._config.chunk||(this._completeResults.data=this._completeResults.data.concat(n.data),this._completeResults.errors=this._completeResults.errors.concat(n.errors),this._completeResults.meta=n.meta),this._completed||!a||!J(this._config.complete)||n&&n.meta.aborted||(this._config.complete(this._completeResults,this._input),this._completed=!0),a||n&&n.meta.paused||this._nextChunk(),n}this._halted=!0},this._sendError=function(e){J(this._config.error)?this._config.error(e):o&&this._config.error&&f.postMessage({workerId:b.WORKER_ID,error:e,finished:!1})}}function l(e){var i;(e=e||{}).chunkSize||(e.chunkSize=b.RemoteChunkSize),h.call(this,e),this._nextChunk=n?function(){this._readChunk(),this._chunkLoaded()}:function(){this._readChunk()},this.stream=function(e){this._input=e,this._nextChunk()},this._readChunk=function(){if(this._finished)this._chunkLoaded();else{if(i=new XMLHttpRequest,this._config.withCredentials&&(i.withCredentials=this._config.withCredentials),n||(i.onload=v(this._chunkLoaded,this),i.onerror=v(this._chunkError,this)),i.open(this._config.downloadRequestBody?"POST":"GET",this._input,!n),this._config.downloadRequestHeaders){var e=this._config.downloadRequestHeaders;for(var t in e)i.setRequestHeader(t,e[t])}if(this._config.chunkSize){var r=this._start+this._config.chunkSize-1;i.setRequestHeader("Range","bytes="+this._start+"-"+r)}try{i.send(this._config.downloadRequestBody)}catch(e){this._chunkError(e.message)}n&&0===i.status&&this._chunkError()}},this._chunkLoaded=function(){4===i.readyState&&(i.status<200||400<=i.status?this._chunkError():(this._start+=this._config.chunkSize?this._config.chunkSize:i.responseText.length,this._finished=!this._config.chunkSize||this._start>=function(e){var t=e.getResponseHeader("Content-Range");if(null===t)return-1;return parseInt(t.substring(t.lastIndexOf("/")+1))}(i),this.parseChunk(i.responseText)))},this._chunkError=function(e){var t=i.statusText||e;this._sendError(new Error(t))}}function c(e){var i,n;(e=e||{}).chunkSize||(e.chunkSize=b.LocalChunkSize),h.call(this,e);var s="undefined"!=typeof FileReader;this.stream=function(e){this._input=e,n=e.slice||e.webkitSlice||e.mozSlice,s?((i=new FileReader).onload=v(this._chunkLoaded,this),i.onerror=v(this._chunkError,this)):i=new FileReaderSync,this._nextChunk()},this._nextChunk=function(){this._finished||this._config.preview&&!(this._rowCount<this._config.preview)||this._readChunk()},this._readChunk=function(){var e=this._input;if(this._config.chunkSize){var t=Math.min(this._start+this._config.chunkSize,this._input.size);e=n.call(e,this._start,t)}var r=i.readAsText(e,this._config.encoding);s||this._chunkLoaded({target:{result:r}})},this._chunkLoaded=function(e){this._start+=this._config.chunkSize,this._finished=!this._config.chunkSize||this._start>=this._input.size,this.parseChunk(e.target.result)},this._chunkError=function(){this._sendError(i.error)}}function p(e){var r;h.call(this,e=e||{}),this.stream=function(e){return r=e,this._nextChunk()},this._nextChunk=function(){if(!this._finished){var e,t=this._config.chunkSize;return t?(e=r.substring(0,t),r=r.substring(t)):(e=r,r=""),this._finished=!r,this.parseChunk(e)}}}function g(e){h.call(this,e=e||{});var t=[],r=!0,i=!1;this.pause=function(){h.prototype.pause.apply(this,arguments),this._input.pause()},this.resume=function(){h.prototype.resume.apply(this,arguments),this._input.resume()},this.stream=function(e){this._input=e,this._input.on("data",this._streamData),this._input.on("end",this._streamEnd),this._input.on("error",this._streamError)},this._checkIsFinished=function(){i&&1===t.length&&(this._finished=!0)},this._nextChunk=function(){this._checkIsFinished(),t.length?this.parseChunk(t.shift()):r=!0},this._streamData=v(function(e){try{t.push("string"==typeof e?e:e.toString(this._config.encoding)),r&&(r=!1,this._checkIsFinished(),this.parseChunk(t.shift()))}catch(e){this._streamError(e)}},this),this._streamError=v(function(e){this._streamCleanUp(),this._sendError(e)},this),this._streamEnd=v(function(){this._streamCleanUp(),i=!0,this._streamData("")},this),this._streamCleanUp=v(function(){this._input.removeListener("data",this._streamData),this._input.removeListener("end",this._streamEnd),this._input.removeListener("error",this._streamError)},this)}function r(m){var a,o,u,i=Math.pow(2,53),n=-i,s=/^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/,h=/^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/,t=this,r=0,f=0,d=!1,e=!1,l=[],c={data:[],errors:[],meta:{}};if(J(m.step)){var p=m.step;m.step=function(e){if(c=e,_())g();else{if(g(),0===c.data.length)return;r+=e.data.length,m.preview&&r>m.preview?o.abort():(c.data=c.data[0],p(c,t))}}}function y(e){return"greedy"===m.skipEmptyLines?""===e.join("").trim():1===e.length&&0===e[0].length}function g(){return c&&u&&(k("Delimiter","UndetectableDelimiter","Unable to auto-detect delimiting character; defaulted to '"+b.DefaultDelimiter+"'"),u=!1),m.skipEmptyLines&&(c.data=c.data.filter(function(e){return!y(e)})),_()&&function(){if(!c)return;function e(e,t){J(m.transformHeader)&&(e=m.transformHeader(e,t)),l.push(e)}if(Array.isArray(c.data[0])){for(var t=0;_()&&t<c.data.length;t++)c.data[t].forEach(e);c.data.splice(0,1)}else c.data.forEach(e)}(),function(){if(!c||!m.header&&!m.dynamicTyping&&!m.transform)return c;function e(e,t){var r,i=m.header?{}:[];for(r=0;r<e.length;r++){var n=r,s=e[r];m.header&&(n=r>=l.length?"__parsed_extra":l[r]),m.transform&&(s=m.transform(s,n)),s=v(n,s),"__parsed_extra"===n?(i[n]=i[n]||[],i[n].push(s)):i[n]=s}return m.header&&(r>l.length?k("FieldMismatch","TooManyFields","Too many fields: expected "+l.length+" fields but parsed "+r,f+t):r<l.length&&k("FieldMismatch","TooFewFields","Too few fields: expected "+l.length+" fields but parsed "+r,f+t)),i}var t=1;!c.data.length||Array.isArray(c.data[0])?(c.data=c.data.map(e),t=c.data.length):c.data=e(c.data,0);m.header&&c.meta&&(c.meta.fields=l);return f+=t,c}()}function _(){return m.header&&0===l.length}function v(e,t){return r=e,m.dynamicTypingFunction&&void 0===m.dynamicTyping[r]&&(m.dynamicTyping[r]=m.dynamicTypingFunction(r)),!0===(m.dynamicTyping[r]||m.dynamicTyping)?"true"===t||"TRUE"===t||"false"!==t&&"FALSE"!==t&&(function(e){if(s.test(e)){var t=parseFloat(e);if(n<t&&t<i)return!0}return!1}(t)?parseFloat(t):h.test(t)?new Date(t):""===t?null:t):t;var r}function k(e,t,r,i){var n={type:e,code:t,message:r};void 0!==i&&(n.row=i),c.errors.push(n)}this.parse=function(e,t,r){var i=m.quoteChar||'"';if(m.newline||(m.newline=function(e,t){e=e.substring(0,1048576);var r=new RegExp(Q(t)+"([^]*?)"+Q(t),"gm"),i=(e=e.replace(r,"")).split("\r"),n=e.split("\n"),s=1<n.length&&n[0].length<i[0].length;if(1===i.length||s)return"\n";for(var a=0,o=0;o<i.length;o++)"\n"===i[o][0]&&a++;return a>=i.length/2?"\r\n":"\r"}(e,i)),u=!1,m.delimiter)J(m.delimiter)&&(m.delimiter=m.delimiter(e),c.meta.delimiter=m.delimiter);else{var n=function(e,t,r,i,n){var s,a,o,u;n=n||[",","\t","|",";",b.RECORD_SEP,b.UNIT_SEP];for(var h=0;h<n.length;h++){var f=n[h],d=0,l=0,c=0;o=void 0;for(var p=new E({comments:i,delimiter:f,newline:t,preview:10}).parse(e),g=0;g<p.data.length;g++)if(r&&y(p.data[g]))c++;else{var _=p.data[g].length;l+=_,void 0!==o?0<_&&(d+=Math.abs(_-o),o=_):o=_}0<p.data.length&&(l/=p.data.length-c),(void 0===a||d<=a)&&(void 0===u||u<l)&&1.99<l&&(a=d,s=f,u=l)}return{successful:!!(m.delimiter=s),bestDelimiter:s}}(e,m.newline,m.skipEmptyLines,m.comments,m.delimitersToGuess);n.successful?m.delimiter=n.bestDelimiter:(u=!0,m.delimiter=b.DefaultDelimiter),c.meta.delimiter=m.delimiter}var s=w(m);return m.preview&&m.header&&s.preview++,a=e,o=new E(s),c=o.parse(a,t,r),g(),d?{meta:{paused:!0}}:c||{meta:{paused:!1}}},this.paused=function(){return d},this.pause=function(){d=!0,o.abort(),a=J(m.chunk)?"":a.substring(o.getCharIndex())},this.resume=function(){t.streamer._halted?(d=!1,t.streamer.parseChunk(a,!0)):setTimeout(t.resume,3)},this.aborted=function(){return e},this.abort=function(){e=!0,o.abort(),c.meta.aborted=!0,J(m.complete)&&m.complete(c),a=""}}function Q(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function E(j){var z,M=(j=j||{}).delimiter,P=j.newline,U=j.comments,q=j.step,N=j.preview,B=j.fastMode,K=z=void 0===j.quoteChar||null===j.quoteChar?'"':j.quoteChar;if(void 0!==j.escapeChar&&(K=j.escapeChar),("string"!=typeof M||-1<b.BAD_DELIMITERS.indexOf(M))&&(M=","),U===M)throw new Error("Comment character same as delimiter");!0===U?U="#":("string"!=typeof U||-1<b.BAD_DELIMITERS.indexOf(U))&&(U=!1),"\n"!==P&&"\r"!==P&&"\r\n"!==P&&(P="\n");var W=0,H=!1;this.parse=function(i,t,r){if("string"!=typeof i)throw new Error("Input must be a string");var n=i.length,e=M.length,s=P.length,a=U.length,o=J(q),u=[],h=[],f=[],d=W=0;if(!i)return L();if(j.header&&!t){var l=i.split(P)[0].split(M),c=[],p={},g=!1;for(var _ in l){var m=l[_];J(j.transformHeader)&&(m=j.transformHeader(m,_));var y=m,v=p[m]||0;for(0<v&&(g=!0,y=m+"_"+v),p[m]=v+1;c.includes(y);)y=y+"_"+v;c.push(y)}if(g){var k=i.split(P);k[0]=c.join(M),i=k.join(P)}}if(B||!1!==B&&-1===i.indexOf(z)){for(var b=i.split(P),E=0;E<b.length;E++){if(f=b[E],W+=f.length,E!==b.length-1)W+=P.length;else if(r)return L();if(!U||f.substring(0,a)!==U){if(o){if(u=[],I(f.split(M)),F(),H)return L()}else I(f.split(M));if(N&&N<=E)return u=u.slice(0,N),L(!0)}}return L()}for(var w=i.indexOf(M,W),R=i.indexOf(P,W),C=new RegExp(Q(K)+Q(z),"g"),S=i.indexOf(z,W);;)if(i[W]!==z)if(U&&0===f.length&&i.substring(W,W+a)===U){if(-1===R)return L();W=R+s,R=i.indexOf(P,W),w=i.indexOf(M,W)}else if(-1!==w&&(w<R||-1===R))f.push(i.substring(W,w)),W=w+e,w=i.indexOf(M,W);else{if(-1===R)break;if(f.push(i.substring(W,R)),D(R+s),o&&(F(),H))return L();if(N&&u.length>=N)return L(!0)}else for(S=W,W++;;){if(-1===(S=i.indexOf(z,S+1)))return r||h.push({type:"Quotes",code:"MissingQuotes",message:"Quoted field unterminated",row:u.length,index:W}),T();if(S===n-1)return T(i.substring(W,S).replace(C,z));if(z!==K||i[S+1]!==K){if(z===K||0===S||i[S-1]!==K){-1!==w&&w<S+1&&(w=i.indexOf(M,S+1)),-1!==R&&R<S+1&&(R=i.indexOf(P,S+1));var O=A(-1===R?w:Math.min(w,R));if(i.substr(S+1+O,e)===M){f.push(i.substring(W,S).replace(C,z)),i[W=S+1+O+e]!==z&&(S=i.indexOf(z,W)),w=i.indexOf(M,W),R=i.indexOf(P,W);break}var x=A(R);if(i.substring(S+1+x,S+1+x+s)===P){if(f.push(i.substring(W,S).replace(C,z)),D(S+1+x+s),w=i.indexOf(M,W),S=i.indexOf(z,W),o&&(F(),H))return L();if(N&&u.length>=N)return L(!0);break}h.push({type:"Quotes",code:"InvalidQuotes",message:"Trailing quote on quoted field is malformed",row:u.length,index:W}),S++}}else S++}return T();function I(e){u.push(e),d=W}function A(e){var t=0;if(-1!==e){var r=i.substring(S+1,e);r&&""===r.trim()&&(t=r.length)}return t}function T(e){return r||(void 0===e&&(e=i.substring(W)),f.push(e),W=n,I(f),o&&F()),L()}function D(e){W=e,I(f),f=[],R=i.indexOf(P,W)}function L(e){return{data:u,errors:h,meta:{delimiter:M,linebreak:P,aborted:H,truncated:!!e,cursor:d+(t||0)}}}function F(){q(L()),u=[],h=[]}},this.abort=function(){H=!0},this.getCharIndex=function(){return W}}function _(e){var t=e.data,r=a[t.workerId],i=!1;if(t.error)r.userError(t.error,t.file);else if(t.results&&t.results.data){var n={abort:function(){i=!0,m(t.workerId,{data:[],errors:[],meta:{aborted:!0}})},pause:y,resume:y};if(J(r.userStep)){for(var s=0;s<t.results.data.length&&(r.userStep({data:t.results.data[s],errors:t.results.errors,meta:t.results.meta},n),!i);s++);delete t.results}else J(r.userChunk)&&(r.userChunk(t.results,n,t.file),delete t.results)}t.finished&&!i&&m(t.workerId,t.results)}function m(e,t){var r=a[e];J(r.userComplete)&&r.userComplete(t),r.terminate(),delete a[e]}function y(){throw new Error("Not implemented.")}function w(e){if("object"!=typeof e||null===e)return e;var t=Array.isArray(e)?[]:{};for(var r in e)t[r]=w(e[r]);return t}function v(e,t){return function(){e.apply(t,arguments)}}function J(e){return"function"==typeof e}return o&&(f.onmessage=function(e){var t=e.data;void 0===b.WORKER_ID&&t&&(b.WORKER_ID=t.workerId);if("string"==typeof t.input)f.postMessage({workerId:b.WORKER_ID,results:b.parse(t.input,t.config),finished:!0});else if(f.File&&t.input instanceof File||t.input instanceof Object){var r=b.parse(t.input,t.config);r&&f.postMessage({workerId:b.WORKER_ID,results:r,finished:!0})}}),(l.prototype=Object.create(h.prototype)).constructor=l,(c.prototype=Object.create(h.prototype)).constructor=c,(p.prototype=Object.create(p.prototype)).constructor=p,(g.prototype=Object.create(h.prototype)).constructor=g,b});
+</script>
+<style>
+:root{
+  --bg:#F2F3F6; --surface:#FFFFFF; --ink:#171A21; --muted:#5B6270; --line:#DCE0E7; --line-soft:#E9ECF1;
+  --orig:#2A5BD7; --orig-soft:#E7EEFD; --odoo:#8A3D78; --odoo-soft:#F6E9F3;
+  --out:#15805A; --out-soft:#E1F3EA; --warn:#9A5B00; --warn-soft:#FBEFD8; --bad:#B42318; --bad-soft:#FCE9E7;
+  --shadow:0 1px 2px rgba(23,26,33,.06);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121419; --surface:#1B1E25; --ink:#E8EAEE; --muted:#9AA1AD; --line:#2E333D; --line-soft:#252930;
+    --orig:#86A6FF; --orig-soft:#1E2A47; --odoo:#D891C9; --odoo-soft:#3A2335;
+    --out:#52C99A; --out-soft:#16372B; --warn:#F0B452; --warn-soft:#3A2C12; --bad:#FF8A7A; --bad-soft:#3D1C19;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121419; --surface:#1B1E25; --ink:#E8EAEE; --muted:#9AA1AD; --line:#2E333D; --line-soft:#252930;
+  --orig:#86A6FF; --orig-soft:#1E2A47; --odoo:#D891C9; --odoo-soft:#3A2335;
+  --out:#52C99A; --out-soft:#16372B; --warn:#F0B452; --warn-soft:#3A2C12; --bad:#FF8A7A; --bad-soft:#3D1C19;
+  --shadow:none; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orig);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.86em}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 120px}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+header.top h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+header.top h1 .x{display:inline-block;margin:0 .18em;color:var(--muted);font-weight:400}
+header.top h1 .a{color:var(--orig)} header.top h1 .b{color:var(--odoo)}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.linkbtn{background:none;border:0;padding:0;color:var(--orig);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* three-lane grid: original | result | odoo */
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0 28px}
+.lane-head{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--muted);padding:0 2px 8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.o{background:var(--orig)} .dot.d{background:var(--odoo)} .dot.r{background:var(--out)}
+
+.drop{position:relative;display:flex;flex-direction:column;gap:6px;min-height:190px;padding:18px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:currentColor}
+.drop.orig{color:var(--orig)} .drop.odoo{color:var(--odoo)}
+.drop.loaded{border-style:solid;border-color:currentColor}
+.drop.orig.loaded{background:var(--orig-soft)} .drop.odoo.loaded{background:var(--odoo-soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop h2{margin:0;font-size:17px;color:var(--ink)}
+.drop .hint{color:var(--muted);font-size:14px;margin:0}
+.drop .file{margin-top:auto;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.drop .file .name{font-weight:600;word-break:break-all}
+.drop .stats{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px}
+.drop .stats b{color:var(--ink);font-weight:600}
+.drop .err{color:var(--bad);font-size:14px}
+.drop .cta{margin-top:auto;font-weight:600;font-size:14px}
+
+.routing{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.routing h3{margin:0;font-size:14px;font-weight:600}
+.routing .sub{margin:-8px 0 0;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;background:var(--surface);cursor:pointer;user-select:none}
+.chip .m{font-size:11.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:6px}
+.chip[data-mode="replace"]{background:var(--orig-soft);border-color:var(--orig)}
+.chip[data-mode="fill"]{background:var(--surface);border-color:var(--orig);border-style:dashed}
+.chip[data-mode="off"]{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.chip.lock{background:var(--odoo-soft);border-color:transparent;cursor:default}
+.chip.lock svg{width:11px;height:11px;color:var(--odoo)}
+.toggle{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.toggle input{margin-top:3px;accent-color:var(--out)}
+.legend{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+
+/* summary + filters */
+.bar{margin:34px 0 14px;display:flex;flex-direction:column;gap:12px}
+.meter{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line-soft)}
+.meter span{display:block;height:100%;transition:width .4s ease}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tab{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 11px;font-size:13.5px;cursor:pointer}
+.tab b{font-weight:600}
+.tab[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.search{margin-left:auto;min-width:220px;flex:0 1 300px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 11px}
+
+/* merge rows */
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0 28px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.card .t{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.card .h{color:var(--muted);overflow-wrap:anywhere}
+.card .meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;color:var(--muted)}
+.card.o{border-left:4px solid var(--orig)}
+.card.d{border-right:4px solid var(--odoo)}
+.card.empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:13.5px}
+.row .card.o::after,.row .card.d::after{content:"";position:absolute;top:50%;width:28px;height:2px}
+.row .card.o::after{right:-29px;background:var(--orig)}
+.row .card.d::after{left:-29px;background:var(--odoo)}
+.row .card.empty::after{display:none}
+.res{border-width:1.5px}
+.res.s-matched{border-color:var(--out);background:var(--out-soft)}
+.res.s-partial,.res.s-ambiguous,.res.s-conflict{border-color:var(--warn);background:var(--warn-soft)}
+.res.s-unmatched,.res.s-nosku{border-color:var(--bad);border-style:dashed;background:var(--bad-soft)}
+.res.s-skipped,.res.s-odoo{border-style:dashed;background:transparent}
+.res .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pill{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.p-matched{background:var(--out);color:var(--surface)}
+.p-partial,.p-ambiguous,.p-conflict{background:var(--warn);color:var(--surface)}
+.p-unmatched,.p-nosku{background:var(--bad);color:var(--surface)}
+.p-skipped,.p-odoo{background:var(--line);color:var(--ink)}
+.contrib{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.c{font-size:12.5px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.c.o{background:var(--orig-soft);color:var(--orig);box-shadow:inset 0 0 0 1px var(--orig)}
+.c.d{background:var(--odoo-soft);color:var(--odoo);box-shadow:inset 0 0 0 1px var(--odoo)}
+.note{font-size:13px;color:var(--muted)}
+.note.w{color:var(--warn)}
+.refchip{display:inline-block;font-family:var(--mono);font-size:12.5px;background:var(--ink);color:var(--surface);border-radius:5px;padding:0 6px;margin-right:4px}
+.photos{display:inline-flex;align-items:center;gap:5px}
+.photos i{display:inline-block;width:14px;height:17px;border-radius:3px;background:var(--orig);opacity:.85;margin-left:-8px;border:1.5px solid var(--surface)}
+.photos i:first-child{margin-left:0}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.pick{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 8px;font-size:13px}
+.detail{grid-column:1/-1;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+th.o{color:var(--orig)} th.d{color:var(--odoo)}
+tr:last-child td{border-bottom:0}
+td.miss{color:var(--bad)}
+.more{display:flex;justify-content:center;margin:18px 0}
+.empty-state{padding:34px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:34px}
+
+details.guide{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details.guide summary{cursor:pointer;font-weight:600}
+details.guide ol{margin:10px 0 4px;padding-left:22px;max-width:78ch}
+details.guide li{margin:5px 0}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dock .sum{font-size:14px;color:var(--muted);margin-right:auto}
+.dock .sum b{color:var(--ink)}
+.primary{border:0;background:var(--out);color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+.primary:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+.toast{font-size:13.5px}
+.toast.bad{color:var(--bad)} .toast.good{color:var(--out)}
+
+@media (max-width:860px){
+  .lanes,.row{grid-template-columns:1fr;gap:10px}
+  .lane-head{padding-top:6px}
+  .row{padding:14px 0}
+  .row .card.o::after,.row .card.d::after{display:none}
+  .row .card.o{order:1} .row .res{order:3} .row .card.d{order:2}
+  .row .detail{order:4}
+  .search{margin-left:0;flex:1 1 100%}
+  .listhead{display:none}
+  .dock .sum{flex:1 1 100%}
+  .drop{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1><span class="a">Shopify originals</span><span class="x">×</span><span class="b">Odoo push</span></h1>
+      <p>Photos and content come from your original products. SKUs, barcodes, stock and handles stay exactly as Odoo pushed them, so the sync keeps working. Your files never leave this browser.</p>
+    </div>
+    <button class="linkbtn" id="sample" type="button">Try it with sample files</button>
+  </header>
+
+  <div class="lanes">
+    <div>
+      <div class="lane-head"><span class="dot o"></span>Original Shopify export (with photos)</div>
+      <label class="drop orig" id="dropOrig">
+        <input type="file" accept=".csv,text/csv" id="fileOrig" aria-label="Upload original Shopify products CSV">
+        <h2>Original products</h2>
+        <p class="hint">The CSV you exported before pushing from Odoo. Products › Export › All products.</p>
+        <div class="body"><span class="cta">Drop CSV or click to choose</span></div>
+      </label>
+    </div>
+    <div>
+      <div class="lane-head"><span class="dot r"></span>What goes into finalproductlist.csv</div>
+      <div class="routing">
+        <div>
+          <h3>Taken from the originals</h3>
+          <p class="sub" style="margin-top:2px">Click a field to switch between replace, fill if empty, and off.</p>
+        </div>
+        <div class="chips" id="fieldChips"></div>
+        <div>
+          <h3>Always kept from Odoo</h3>
+        </div>
+        <div class="chips" id="lockChips"></div>
+        <label class="toggle"><input type="checkbox" id="incUnmatched"> <span>Also include Odoo products with no match, unchanged</span></label>
+      </div>
+    </div>
+    <div>
+      <div class="lane-head"><span class="dot d"></span>Export after the Odoo push (correct SKUs)</div>
+      <label class="drop odoo" id="dropOdoo">
+        <input type="file" accept=".csv,text/csv" id="fileOdoo" aria-label="Upload Odoo-pushed products CSV">
+        <h2>Odoo-pushed products</h2>
+        <p class="hint">Export again after Odoo created the products. Only these products are updated.</p>
+        <div class="body"><span class="cta">Drop CSV or click to choose</span></div>
+      </label>
+    </div>
+  </div>
+
+  <details class="guide">
+    <summary>Before you import the result</summary>
+    <ol>
+      <li>Import <b>finalproductlist.csv</b> in Shopify (Products › Import) with <b>“Overwrite products with matching handles”</b> turned on. It updates the Odoo-pushed products by their handle.</li>
+      <li>Test first with a handful of products: remove the other rows or use the search to check a few, then confirm in Odoo that a stock or price change still syncs to those products.</li>
+      <li>Keep the original products until the photos show on the Odoo products. Shopify copies images from the original URLs during import.</li>
+      <li>After that, delete or archive the originals, and add URL redirects from their old handles if they were live.</li>
+    </ol>
+  </details>
+
+  <div id="results"></div>
+</div>
+
+<div class="dock">
+  <div class="in">
+    <div class="sum" id="dockSum">Upload both CSV files to start.</div>
+    <span class="toast" id="toast" role="status" aria-live="polite"></span>
+    <button class="btn" id="dlReport" type="button" disabled>Download match report</button>
+    <button class="primary" id="dlFinal" type="button" disabled>Download finalproductlist.csv</button>
+  </div>
+</div>
+<script>
+const Engine = (() => {
+  const COL = {
+    handle: 'Handle', title: 'Title', body: 'Body (HTML)', vendor: 'Vendor',
+    category: 'Product Category', type: 'Type', tags: 'Tags',
+    o1n: 'Option1 Name', o1: 'Option1 Value', o2n: 'Option2 Name', o2: 'Option2 Value',
+    o3n: 'Option3 Name', o3: 'Option3 Value', sku: 'Variant SKU', barcode: 'Variant Barcode',
+    price: 'Variant Price', img: 'Image Src', imgPos: 'Image Position', imgAlt: 'Image Alt Text',
+    vimg: 'Variant Image', seoT: 'SEO Title', seoD: 'SEO Description', status: 'Status'
+  };
+
+  // Fields that can be taken from the original products. Everything else stays as Odoo pushed it.
+  const FIELDS = [
+    { id: 'images', label: 'Product photos', def: 'replace', level: 'images' },
+    { id: 'vimg', label: 'Variant photos', def: 'replace', level: 'variant' },
+    { id: 'body', label: 'Description', def: 'replace', level: 'product' },
+    { id: 'seoT', label: 'SEO title', def: 'replace', level: 'product' },
+    { id: 'seoD', label: 'SEO description', def: 'replace', level: 'product' },
+    { id: 'tags', label: 'Tags', def: 'fill', level: 'product' },
+    { id: 'type', label: 'Product type', def: 'fill', level: 'product' },
+    { id: 'category', label: 'Product category', def: 'fill', level: 'product' },
+    { id: 'vendor', label: 'Vendor', def: 'off', level: 'product' },
+    { id: 'title', label: 'Title', def: 'off', level: 'product' }
+  ];
+
+  const SYN = [['xxl', '2xl'], ['xxxl', '3xl'], ['xxxxl', '4xl'], ['xxs', '2xs'], ['gray', 'grey'],
+    ['s', 'small'], ['m', 'medium'], ['l', 'large'], ['xl', 'xlarge', 'extralarge'], ['xs', 'xsmall', 'extrasmall']];
+  const synMap = {};
+  SYN.forEach(g => g.forEach(w => { synMap[w] = g; }));
+
+  function slug(s) {
+    return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function isDefaultOpt(v) { const s = slug(v); return !s || s === 'default-title' || s === 'default'; }
+  function optCanon(v) { const c = slug(v).replace(/-/g, ''); const g = synMap[c]; return g ? g[0] : c; }
+  function variantKey(opts) { return opts.filter(v => !isDefaultOpt(v)).map(optCanon).sort().join('|'); }
+
+  function resolveCols(headers) {
+    const cols = {};
+    const lower = headers.map(h => String(h).trim().toLowerCase());
+    Object.keys(COL).forEach(k => {
+      const i = lower.indexOf(COL[k].toLowerCase());
+      cols[k] = i >= 0 ? headers[i] : null;
+    });
+    return cols;
+  }
+
+  function parseCatalog(data, headers) {
+    const cols = resolveCols(headers);
+    if (!cols.handle) throw new Error('This file has no "Handle" column. Use the CSV from Shopify: Products › Export.');
+    const products = new Map();
+    const order = [];
+    let rowCount = 0;
+    data.forEach(row => {
+      const h = String(row[cols.handle] || '').trim();
+      if (!h) return;
+      rowCount++;
+      let p = products.get(h);
+      if (!p) {
+        p = { handle: h, rows: [], variants: [], images: [], title: '', optNames: [] };
+        products.set(h, p);
+        order.push(h);
+      }
+      p.rows.push(row);
+      const g = k => (cols[k] ? String(row[cols[k]] == null ? '' : row[cols[k]]).trim() : '');
+      if (!p.title && g('title')) p.title = g('title');
+      if (!p.optNames.length && g('o1n')) p.optNames = [g('o1n'), g('o2n'), g('o3n')].filter(Boolean);
+      const opts = [g('o1'), g('o2'), g('o3')];
+      if (g('o1') || g('sku') || g('price') || g('barcode')) {
+        p.variants.push({ row, opts, sku: g('sku'), barcode: g('barcode'), vimg: g('vimg'), key: variantKey(opts) });
+      }
+      const src = g('img');
+      if (src && !p.images.some(i => i.src === src)) {
+        p.images.push({ src, pos: parseInt(g('imgPos'), 10) || 1000 + p.images.length, alt: g('imgAlt') });
+      }
+    });
+    products.forEach(p => p.images.sort((a, b) => a.pos - b.pos));
+    return { cols, headers: headers.slice(), products, order, rowCount };
+  }
+
+  // Remove the variant's own option values (color, size, ...) from the end of its SKU.
+  function stripOptions(skuSlug, opts) {
+    let s = skuSlug;
+    const remaining = opts.filter(v => !isDefaultOpt(v)).map(v => {
+      const o = slug(v);
+      const g = synMap[o.replace(/-/g, '')] || [];
+      return [...new Set([o, o.replace(/-/g, ''), ...g])].sort((a, b) => b.length - a.length);
+    });
+    let stripped = 0;
+    let progress = true;
+    while (progress && remaining.length) {
+      progress = false;
+      for (let i = 0; i < remaining.length; i++) {
+        const f = remaining[i].find(x => s.length > x.length + 1 && s.endsWith('-' + x));
+        if (f) { s = s.slice(0, -(f.length + 1)); remaining.splice(i, 1); stripped++; progress = true; break; }
+      }
+    }
+    return { ref: s, stripped, optCount: stripped + remaining.length };
+  }
+
+  function commonSegPrefix(list) {
+    if (!list.length) return '';
+    const segs = list.map(s => s.split('-'));
+    const out = [];
+    for (let i = 0; i < segs[0].length; i++) {
+      const v = segs[0][i];
+      if (segs.every(s => s[i] === v)) out.push(v); else break;
+    }
+    return out.join('-');
+  }
+
+  function extractRef(p) {
+    const withSku = p.variants.filter(v => v.sku);
+    if (!withSku.length) return { ref: '', method: 'nosku', note: 'No SKU on any variant' };
+    const refs = [];
+    withSku.forEach(v => {
+      const r = stripOptions(slug(v.sku), v.opts);
+      if (r.optCount === 0 || r.stripped > 0) refs.push(r.ref);
+    });
+    if (!refs.length) {
+      if (withSku.length > 1) {
+        const pre = commonSegPrefix(withSku.map(v => slug(v.sku)));
+        if (pre) return { ref: pre, method: 'prefix', note: 'SKUs don’t end in the option values; used the shared start of the SKUs' };
+      }
+      return { ref: slug(withSku[0].sku), method: 'whole', note: 'SKU doesn’t end in the option values; used the whole SKU' };
+    }
+    const counts = new Map();
+    refs.forEach(r => counts.set(r, (counts.get(r) || 0) + 1));
+    if (counts.size === 1) return { ref: refs[0], method: 'options', note: '' };
+    const pre = commonSegPrefix([...counts.keys()]);
+    if (pre) return { ref: pre, method: 'prefix', note: 'Variants gave different references; used their shared start' };
+    const mode = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    return { ref: mode, method: 'mode', note: `${refs.length - counts.get(mode)} variant SKU(s) don’t follow the same reference` };
+  }
+
+  function buildOdooIndex(odoo) {
+    const tail = new Map();
+    const list = [];
+    odoo.order.forEach(h => {
+      const p = odoo.products.get(h);
+      const segs = slug(h).split('-');
+      const segsList = [segs];
+      if (segs.length > 1 && /^\d{1,2}$/.test(segs[segs.length - 1])) segsList.push(segs.slice(0, -1));
+      const keys = new Set();
+      segsList.forEach(ss => { for (let k = 1; k <= Math.min(6, ss.length); k++) keys.add(ss.slice(-k).join('-')); });
+      keys.forEach(k => { if (!tail.has(k)) tail.set(k, []); tail.get(k).push(h); });
+      list.push({ h, segsList, skuSlugs: p.variants.map(v => slug(v.sku)).filter(Boolean) });
+    });
+    return { tail, list };
+  }
+
+  function containsSeq(hay, needle) {
+    outer: for (let i = 0; i + needle.length <= hay.length; i++) {
+      for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+      return true;
+    }
+    return false;
+  }
+  const strongEnough = r => /\d/.test(r) && r.replace(/-/g, '').length >= 4;
+
+  function findCandidates(ref, idx) {
+    if (!ref) return { c: [], how: 'none' };
+    let c = idx.tail.get(ref);
+    if (c && c.length) return { c: [...new Set(c)], how: 'end of handle' };
+    const rs = ref.split('-');
+    if (strongEnough(ref)) {
+      c = idx.list.filter(o => o.segsList.some(ss => containsSeq(ss, rs))).map(o => o.h);
+      if (c.length) return { c, how: 'inside handle' };
+    }
+    c = idx.list.filter(o => o.skuSlugs.some(s => s === ref || s.startsWith(ref + '-'))).map(o => o.h);
+    if (c.length) return { c, how: 'Odoo SKU' };
+    if (rs.length > 1) {
+      const shorter = rs.slice(0, -1).join('-');
+      if (strongEnough(shorter)) {
+        c = idx.tail.get(shorter);
+        if (c && c.length) return { c: [...new Set(c)], how: 'shortened reference', usedRef: shorter };
+      }
+    }
+    return { c: [], how: 'none' };
+  }
+
+  function matchVariants(orig, od) {
+    const byKey = new Map();
+    orig.variants.forEach(v => { if (!byKey.has(v.key)) byKey.set(v.key, v); });
+    const used = new Set();
+    const pairs = od.variants.map(ov => {
+      let m = byKey.get(ov.key);
+      if (m && used.has(m)) m = null;
+      if (!m && orig.variants.length === 1 && od.variants.length === 1) m = orig.variants[0];
+      if (!m && ov.key) {
+        // looser: one side has an extra option (e.g. Material) — accept a unique subset match
+        const parts = ov.key.split('|');
+        const loose = orig.variants.filter(v => !used.has(v) && v.key && (
+          v.key.split('|').every(x => parts.includes(x)) || parts.every(x => v.key.split('|').includes(x))));
+        if (loose.length === 1) m = loose[0];
+      }
+      if (m) used.add(m);
+      return { od: ov, orig: m || null };
+    });
+    return {
+      pairs,
+      matched: pairs.filter(p => p.orig).length,
+      total: od.variants.length,
+      origOnly: orig.variants.filter(v => !used.has(v))
+    };
+  }
+
+  function analyse(orig, odoo) {
+    const idx = buildOdooIndex(odoo);
+    return orig.order.map(h => {
+      const p = orig.products.get(h);
+      const ref = extractRef(p);
+      const cand = findCandidates(ref.ref, idx);
+      let auto = null;
+      if (cand.c.length === 1) auto = cand.c[0];
+      else if (cand.c.length > 1) {
+        const scored = cand.c.map(c => ({ c, s: matchVariants(p, odoo.products.get(c)).matched }))
+          .sort((a, b) => b.s - a.s);
+        if (scored[0].s > 0 && scored[0].s > scored[1].s) auto = scored[0].c;
+      }
+      return { h, p, ref, cand, auto };
+    });
+  }
+
+  function resolve(results, odoo, manual) {
+    const counts = new Map();
+    results.forEach(r => {
+      const m = manual.get(r.h);
+      r.manual = m !== undefined;
+      r.skipped = m === '__skip__';
+      r.assigned = r.manual ? (r.skipped ? null : m) : r.auto;
+      if (r.assigned) counts.set(r.assigned, (counts.get(r.assigned) || 0) + 1);
+    });
+    results.forEach(r => {
+      r.vm = null;
+      if (r.skipped) r.status = 'skipped';
+      else if (!r.assigned) r.status = !r.ref.ref ? 'nosku' : (r.cand.c.length > 1 ? 'ambiguous' : 'unmatched');
+      else {
+        r.vm = matchVariants(r.p, odoo.products.get(r.assigned));
+        if (counts.get(r.assigned) > 1) r.status = 'conflict';
+        else if (r.vm.matched < r.vm.total || r.vm.origOnly.length) r.status = 'partial';
+        else r.status = 'matched';
+      }
+    });
+    const odooOnly = odoo.order.filter(h => !counts.has(h));
+    return { counts, odooOnly };
+  }
+
+  function buildOutput(orig, odoo, results, modes, includeUnmatched) {
+    const headers = odoo.headers.slice();
+    const oc = Object.assign({}, odoo.cols);
+    const ensure = key => {
+      if (!oc[key]) { headers.push(COL[key]); oc[key] = COL[key]; }
+      return oc[key];
+    };
+    FIELDS.forEach(f => {
+      if (modes[f.id] === 'off') return;
+      if (f.id === 'images') { ensure('img'); ensure('imgPos'); ensure('imgAlt'); }
+      else ensure(f.id);
+    });
+    const byOdoo = new Map();
+    results.forEach(r => { if (r.status === 'matched' || r.status === 'partial') byOdoo.set(r.assigned, r); });
+
+    const origVal = (p, key) => {
+      const c = orig.cols[key];
+      if (!c) return '';
+      for (const row of p.rows) { const v = String(row[c] == null ? '' : row[c]).trim(); if (v) return String(row[c]); }
+      return '';
+    };
+    const put = (row, key, value, mode) => {
+      const col = oc[key];
+      const cur = String(row[col] == null ? '' : row[col]).trim();
+      if (!value) return false;
+      if (mode === 'replace' || (mode === 'fill' && !cur)) { row[col] = value; return true; }
+      return false;
+    };
+
+    const out = [];
+    let merged = 0;
+    odoo.order.forEach(h => {
+      const op = odoo.products.get(h);
+      const r = byOdoo.get(h);
+      if (!r) { if (includeUnmatched) op.rows.forEach(row => out.push(Object.assign({}, row))); return; }
+      merged++;
+      const copies = new Map(op.rows.map(row => [row, Object.assign({}, row)]));
+      const first = copies.get(op.rows[0]);
+      FIELDS.filter(f => f.level === 'product' && modes[f.id] !== 'off')
+        .forEach(f => put(first, f.id, origVal(r.p, f.id), modes[f.id]));
+
+      if (modes.vimg !== 'off' && r.vm) {
+        r.vm.pairs.forEach(pr => { if (pr.orig && pr.orig.vimg) put(copies.get(pr.od.row), 'vimg', pr.orig.vimg, modes.vimg); });
+      }
+
+      let rows = op.rows.map(row => copies.get(row));
+      const doImages = r.p.images.length && (modes.images === 'replace' || (modes.images === 'fill' && !op.images.length));
+      if (doImages) {
+        const variantRows = new Set(op.variants.map(v => v.row));
+        rows = op.rows.filter((row, i) => i === 0 || variantRows.has(row)).map(row => copies.get(row));
+        rows.forEach(row => { row[oc.img] = ''; row[oc.imgPos] = ''; row[oc.imgAlt] = ''; });
+        r.p.images.forEach((img, i) => {
+          let row = rows[i];
+          if (!row) { row = {}; row[oc.handle] = h; rows.push(row); }
+          row[oc.img] = img.src; row[oc.imgPos] = String(i + 1); row[oc.imgAlt] = img.alt || '';
+        });
+      }
+      rows.forEach(row => out.push(row));
+    });
+    return { headers, rows: out, merged };
+  }
+
+  return { FIELDS, parseCatalog, analyse, resolve, buildOutput, extractRef, stripOptions, slug };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+function makeSamples() {
+  const H = ['Handle', 'Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published',
+    'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value',
+    'Variant SKU', 'Variant Grams', 'Variant Inventory Tracker', 'Variant Inventory Qty', 'Variant Inventory Policy',
+    'Variant Fulfillment Service', 'Variant Price', 'Variant Compare At Price', 'Variant Requires Shipping',
+    'Variant Taxable', 'Variant Barcode', 'Image Src', 'Image Position', 'Image Alt Text', 'Gift Card',
+    'SEO Title', 'SEO Description', 'Variant Image', 'Variant Weight Unit', 'Status'];
+  const cdn = n => `https://cdn.shopify.com/s/files/1/0000/0001/files/${n}.jpg`;
+  const esc = v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const toCsv = rows => [H.join(','), ...rows.map(r => H.map(h => esc(r[h])).join(','))].join('\n');
+
+  const catalog = [
+    { name: 'Hoodie Men', ref: 'L-83323', o1: 'Color', o2: 'Size', vals: [['White', 'XXL'], ['White', 'L'], ['Black', 'M'], ['Black', 'XXL']], skuOrder: 'cs', imgs: 3, type: 'Hoodies', price: '59.00' },
+    { name: 'Linen Shirt', ref: '828383', o1: 'Size', o2: 'Color', vals: [['S', 'Sand'], ['M', 'Sand'], ['L', 'Olive']], skuOrder: 'sc', imgs: 2, type: 'Shirts', price: '45.00' },
+    { name: 'Summer Dress', ref: 'CL2393', o1: 'Color', vals: [['Red'], ['Navy'], ['Off-White']], skuOrder: 'c', imgs: 4, type: 'Dresses', price: '72.00' },
+    { name: 'Cap', ref: 'TP', o1: 'Size', vals: [['One Size']], skuOrder: 's', imgs: 1, type: 'Accessories', price: '19.00' },
+    { name: 'Joggers', ref: 'JG-5510', o1: 'Color', o2: 'Size', vals: [['Grey', 'S'], ['Grey', 'XL']], skuOrder: 's', imgs: 2, type: 'Pants', price: '39.00' },
+    { name: 'Wool Scarf', ref: 'WS77120', o1: 'Color', vals: [['Camel'], ['Black']], skuOrder: 'c', imgs: 2, type: 'Accessories', price: '29.00', odooTwice: true },
+    { name: 'Rain Jacket', ref: 'RJ90001', o1: 'Size', vals: [['M'], ['L']], skuOrder: 's', imgs: 3, type: 'Jackets', price: '120.00', noOdoo: true }
+  ];
+  const orig = [];
+  const odoo = [];
+  let bc = 5901234123450;
+  catalog.forEach((c, ci) => {
+    const oh = c.name.toLowerCase().replace(/\s+/g, '-');
+    c.vals.forEach((v, i) => {
+      const color = c.o1 === 'Color' ? v[0] : v[1];
+      const size = c.o1 === 'Size' ? v[0] : v[1];
+      let sku = c.ref;
+      if (c.skuOrder === 'cs') sku += `-${color}-${size}`;
+      if (c.skuOrder === 'sc') sku += `-${size}-${color}`;
+      if (c.skuOrder === 'c') sku += `-${color}`;
+      if (c.skuOrder === 's') sku += `-${(size || '').replace(' ', '')}`;
+      const row = {
+        Handle: oh, 'Option1 Name': i === 0 ? c.o1 : '', 'Option1 Value': v[0],
+        'Option2 Name': i === 0 && c.o2 ? c.o2 : '', 'Option2 Value': v[1] || '',
+        'Variant SKU': sku.toUpperCase().replace('OFF-WHITE', 'Off-White'), 'Variant Price': c.price,
+        'Variant Inventory Tracker': 'shopify', 'Variant Inventory Policy': 'deny', 'Variant Fulfillment Service': 'manual',
+        'Variant Requires Shipping': 'true', 'Variant Taxable': 'true', 'Variant Grams': '400', 'Variant Weight Unit': 'kg',
+        'Variant Image': cdn(`${oh}-${slugish(color || 'v')}`)
+      };
+      if (i === 0) Object.assign(row, {
+        Title: c.name, 'Body (HTML)': `<p>Our ${c.name.toLowerCase()} — soft, durable and made to last.</p>`,
+        Vendor: 'My Store', Type: c.type, Tags: `${c.type.toLowerCase()}, new`, Published: 'true',
+        'SEO Title': `${c.name} | My Store`, 'SEO Description': `Shop the ${c.name.toLowerCase()} in several colors.`, Status: 'active'
+      });
+      if (i < c.imgs) Object.assign(row, { 'Image Src': cdn(`${oh}-${i + 1}`), 'Image Position': i + 1, 'Image Alt Text': `${c.name} photo ${i + 1}` });
+      orig.push(row);
+    });
+    for (let i = c.vals.length; i < c.imgs; i++) orig.push({ Handle: oh, 'Image Src': cdn(`${oh}-${i + 1}`), 'Image Position': i + 1, 'Image Alt Text': `${c.name} photo ${i + 1}` });
+
+    if (c.noOdoo) return;
+    const copies = c.odooTwice ? ['-1', '-2'] : [ci % 2 ? '-1' : ''];
+    copies.forEach((suffix, k) => {
+      const h = `${oh}-${c.ref.toLowerCase()}${suffix}`;
+      c.vals.forEach((v, i) => {
+        const row = {
+          Handle: h, 'Option1 Name': i === 0 ? c.o1 : '', 'Option1 Value': v[0],
+          'Option2 Name': i === 0 && c.o2 ? c.o2 : '', 'Option2 Value': v[1] || '',
+          'Variant SKU': `ODO-${10000 + ci * 100 + i}${k ? 'B' : ''}`, 'Variant Barcode': String(bc++),
+          'Variant Price': c.price, 'Variant Inventory Tracker': 'shopify', 'Variant Inventory Qty': 5 + i,
+          'Variant Inventory Policy': 'deny', 'Variant Fulfillment Service': 'manual', 'Variant Requires Shipping': 'true',
+          'Variant Taxable': 'true', 'Variant Grams': '400', 'Variant Weight Unit': 'kg'
+        };
+        if (i === 0) Object.assign(row, { Title: `${c.name} ${c.ref}`, Vendor: 'Odoo', Published: 'true', Status: 'active' });
+        odoo.push(row);
+      });
+    });
+  });
+  // An Odoo product with no original counterpart
+  odoo.push({ Handle: 'gift-box-gb500', Title: 'Gift Box GB500', 'Variant SKU': 'ODO-99001', 'Variant Barcode': String(bc++), 'Variant Price': '9.00', 'Option1 Name': 'Title', 'Option1 Value': 'Default Title', Status: 'active' });
+  function slugish(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+  return { orig: toCsv(orig), odoo: toCsv(odoo) };
+}
+if (typeof module !== 'undefined') module.exports = makeSamples;
+
+(function () {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const S = {
+    orig: null, odoo: null, origName: '', odooName: '', results: null, odooOnly: [],
+    manual: new Map(), modes: {}, includeUnmatched: false, filter: 'all', q: '', shown: 60,
+    open: new Set(), editing: new Set(), out: null
+  };
+  Engine.FIELDS.forEach(f => { S.modes[f.id] = f.def; });
+
+  const LABEL = {
+    matched: 'Merged', partial: 'Some variants unmatched', ambiguous: 'Pick the Odoo product',
+    conflict: 'Two originals, one Odoo product', unmatched: 'No Odoo match', nosku: 'No SKU',
+    skipped: 'Skipped', odoo: 'Odoo only'
+  };
+  const GROUP = { matched: 'merged', partial: 'review', ambiguous: 'review', conflict: 'review', unmatched: 'nomatch', nosku: 'nomatch', skipped: 'skipped', odoo: 'odoo' };
+  const TABS = [
+    { id: 'all', label: 'All' },
+    { id: 'merged', label: 'Merged', color: 'var(--out)' },
+    { id: 'review', label: 'Needs review', color: 'var(--warn)' },
+    { id: 'nomatch', label: 'No match', color: 'var(--bad)' },
+    { id: 'odoo', label: 'Odoo only', color: 'var(--odoo)' },
+    { id: 'skipped', label: 'Skipped', color: 'var(--line)' }
+  ];
+  const MODE_TXT = { replace: 'replace', fill: 'if empty', off: 'off' };
+  const LOCKED = ['Handle', 'SKU', 'Barcode', 'Options', 'Price', 'Stock', 'Status'];
+  const lockSvg = '<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 5V3.8a3 3 0 0 1 6 0V5h.5c.3 0 .5.2.5.5v5c0 .3-.2.5-.5.5h-7a.5.5 0 0 1-.5-.5v-5c0-.3.2-.5.5-.5H3Zm1.3 0h3.4V3.8a1.7 1.7 0 0 0-3.4 0V5Z"/></svg>';
+
+  /* ---------- field routing chips ---------- */
+  function renderChips() {
+    $('#fieldChips').innerHTML = Engine.FIELDS.map(f =>
+      `<button type="button" class="chip" data-field="${f.id}" data-mode="${S.modes[f.id]}" aria-label="${esc(f.label)}: ${MODE_TXT[S.modes[f.id]]}">${esc(f.label)}<span class="m">${MODE_TXT[S.modes[f.id]]}</span></button>`).join('');
+    $('#lockChips').innerHTML = LOCKED.map(l => `<span class="chip lock">${lockSvg}${l}</span>`).join('');
+  }
+  $('#fieldChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const id = b.dataset.field;
+    const order = ['replace', 'fill', 'off'];
+    S.modes[id] = order[(order.indexOf(S.modes[id]) + 1) % order.length];
+    renderChips(); render();
+  });
+  $('#incUnmatched').addEventListener('change', e => { S.includeUnmatched = e.target.checked; render(); });
+
+  /* ---------- loading files ---------- */
+  function setupDrop(zone, input, which) {
+    ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, () => zone.classList.remove('over')));
+    zone.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) readFile(f, which); });
+    input.addEventListener('change', () => { const f = input.files[0]; if (f) readFile(f, which); input.value = ''; });
+  }
+  function readFile(file, which) {
+    zoneBody(which, '<span class="cta">Reading…</span>');
+    Papa.parse(file, {
+      header: true, skipEmptyLines: 'greedy',
+      complete: res => load(which, file.name, res.data, res.meta.fields || []),
+      error: err => zoneBody(which, `<span class="err">Couldn’t read this file: ${esc(err.message)}</span>`)
+    });
+  }
+  function load(which, name, data, fields) {
+    try {
+      const cat = Engine.parseCatalog(data, fields);
+      if (!cat.order.length) throw new Error('No products found in this file.');
+      S[which] = cat; S[which + 'Name'] = name;
+    } catch (err) {
+      S[which] = null;
+      zoneBody(which, `<span class="err">${esc(err.message)}</span>`);
+      $(which === 'orig' ? '#dropOrig' : '#dropOdoo').classList.remove('loaded');
+      render(); return;
+    }
+    S.manual.clear(); S.open.clear(); S.editing.clear(); S.shown = 60;
+    describeZone(which);
+    analyse();
+  }
+  function describeZone(which) {
+    const c = S[which];
+    let v = 0, img = 0, sku = 0, bc = 0;
+    c.products.forEach(p => { v += p.variants.length; img += p.images.length; p.variants.forEach(x => { if (x.sku) sku++; if (x.barcode) bc++; }); });
+    const warn = which === 'orig' && img === 0 ? '<span class="err">This file has no photos. Did you swap the two files?</span>' : '';
+    zoneBody(which, `<div class="file"><span class="name">${esc(S[which + 'Name'])}</span>
+      <span class="stats"><span><b>${c.order.length.toLocaleString()}</b> products</span><span><b>${v.toLocaleString()}</b> variants</span>
+      ${which === 'orig' ? `<span><b>${img.toLocaleString()}</b> photos</span>` : `<span><b>${bc.toLocaleString()}</b> barcodes</span>`}
+      <span><b>${sku.toLocaleString()}</b> SKUs</span></span>${warn}</div>`);
+    $(which === 'orig' ? '#dropOrig' : '#dropOdoo').classList.add('loaded');
+  }
+  function zoneBody(which, html) { $(which === 'orig' ? '#dropOrig .body' : '#dropOdoo .body').innerHTML = html; }
+  setupDrop($('#dropOrig'), $('#fileOrig'), 'orig');
+  setupDrop($('#dropOdoo'), $('#fileOdoo'), 'odoo');
+
+  $('#sample').addEventListener('click', () => {
+    const s = makeSamples();
+    const p = t => Papa.parse(t, { header: true, skipEmptyLines: 'greedy' });
+    const a = p(s.orig), b = p(s.odoo);
+    load('orig', 'sample-original-products.csv', a.data, a.meta.fields);
+    load('odoo', 'sample-odoo-pushed-products.csv', b.data, b.meta.fields);
+  });
+
+  /* ---------- analysis ---------- */
+  function analyse() {
+    if (!S.orig || !S.odoo) { render(); return; }
+    S.results = Engine.analyse(S.orig, S.odoo);
+    let dl = document.getElementById('odooHandles');
+    if (!dl) { dl = document.createElement('datalist'); dl.id = 'odooHandles'; document.body.appendChild(dl); }
+    dl.innerHTML = S.odoo.order.map(h => `<option value="${esc(h)}">`).join('');
+    resolveAll();
+  }
+  function resolveAll() {
+    const r = Engine.resolve(S.results, S.odoo, S.manual);
+    S.odooOnly = r.odooOnly;
+    render();
+  }
+
+  /* ---------- rendering ---------- */
+  function origVal(p, key) {
+    const c = S.orig.cols[key]; if (!c) return '';
+    for (const row of p.rows) { const v = String(row[c] == null ? '' : row[c]).trim(); if (v) return v; }
+    return '';
+  }
+  function odooVal(p, key) {
+    const c = S.odoo.cols[key]; if (!c) return '';
+    return String(p.rows[0][c] == null ? '' : p.rows[0][c]).trim();
+  }
+  function photosHtml(n) {
+    if (!n) return '<span>no photos</span>';
+    const k = Math.min(n, 5);
+    return `<span class="photos" title="${n} photos"><span>${'<i></i>'.repeat(k)}</span>${n} photo${n > 1 ? 's' : ''}</span>`;
+  }
+  function origCard(p, ref) {
+    return `<div class="card o"><span class="t">${esc(p.title || p.handle)}</span><span class="h mono">${esc(p.handle)}</span>
+      <span class="meta">${ref ? `<span><span class="refchip">${esc(ref.toUpperCase())}</span></span>` : ''}${photosHtml(p.images.length)}<span>${p.variants.length} variant${p.variants.length === 1 ? '' : 's'}</span></span></div>`;
+  }
+  function odooCard(h, extra) {
+    const p = S.odoo.products.get(h);
+    const skus = p.variants.filter(v => v.sku).length, bcs = p.variants.filter(v => v.barcode).length;
+    const first = p.variants.find(v => v.sku);
+    return `<div class="card d"><span class="t">${esc(p.title || h)}</span><span class="h mono">${esc(h)}</span>
+      <span class="meta"><span>${p.variants.length} variant${p.variants.length === 1 ? '' : 's'}</span><span>${skus} SKUs</span><span>${bcs} barcodes</span>${first ? `<span class="mono">${esc(first.sku)}${skus > 1 ? '…' : ''}</span>` : ''}</span>${extra || ''}</div>`;
+  }
+  function pickerCard(r, withSelect) {
+    let inner = '';
+    if (withSelect && r.cand.c.length > 1) {
+      const opts = r.cand.c.map(c => {
+        const p = S.odoo.products.get(c);
+        return `<option value="${esc(c)}">${esc(c)} (${p.variants.length} variants)</option>`;
+      }).join('');
+      inner = `<span class="note">${r.cand.c.length} Odoo products end in this reference.</span>
+        <select class="pick" data-act="pick" data-h="${esc(r.h)}"><option value="">Choose the one to keep…</option>${opts}</select>`;
+    } else {
+      inner = `<span class="note">${r.ref.ref ? 'No Odoo handle contains this reference.' : 'This product has no SKU to read a reference from.'}</span>`;
+    }
+    inner += `<input class="pick" list="odooHandles" placeholder="Type an Odoo handle to link" data-act="type" data-h="${esc(r.h)}" aria-label="Odoo handle to link">`;
+    return `<div class="card d empty" style="gap:8px;justify-content:flex-start;background:var(--surface)">${inner}</div>`;
+  }
+  function contribChips(r) {
+    const out = [];
+    const odoo = S.odoo.products.get(r.assigned);
+    const willImages = r.p.images.length && (S.modes.images === 'replace' || (S.modes.images === 'fill' && !odoo.images.length));
+    if (willImages) out.push(`<span class="c o">${r.p.images.length} photos</span>`);
+    if (S.modes.vimg !== 'off' && r.vm) { const n = r.vm.pairs.filter(x => x.orig && x.orig.vimg).length; if (n) out.push(`<span class="c o">${n} variant photos</span>`); }
+    Engine.FIELDS.filter(f => f.level === 'product' && S.modes[f.id] !== 'off').forEach(f => {
+      const v = origVal(r.p, f.id);
+      if (!v) return;
+      if (S.modes[f.id] === 'fill' && odooVal(odoo, f.id)) return;
+      out.push(`<span class="c o">${esc(f.label)}</span>`);
+    });
+    const skus = odoo.variants.filter(v => v.sku).length, bcs = odoo.variants.filter(v => v.barcode).length;
+    out.push(`<span class="c d">handle</span>`);
+    if (skus) out.push(`<span class="c d">${skus} SKUs</span>`);
+    if (bcs) out.push(`<span class="c d">${bcs} barcodes</span>`);
+    out.push(`<span class="c d">stock &amp; price</span>`);
+    return out.join('');
+  }
+  function resultCard(r) {
+    const st = r.status;
+    const notes = [];
+    if (r.ref.note) notes.push(`<span class="note w">${esc(r.ref.note)}</span>`);
+    if (r.assigned && r.cand.how && r.cand.how !== 'end of handle' && !r.manual) notes.push(`<span class="note">Found via ${esc(r.cand.how)}${r.cand.usedRef ? ` (${esc(r.cand.usedRef.toUpperCase())})` : ''}. Worth a quick check.</span>`);
+    if (r.manual && !r.skipped) notes.push('<span class="note">Linked by you.</span>');
+    if (r.vm && (r.vm.matched < r.vm.total)) notes.push(`<span class="note w">${r.vm.total - r.vm.matched} Odoo variant(s) have no matching original variant, so they get no variant photo.</span>`);
+    if (r.vm && r.vm.origOnly.length) notes.push(`<span class="note w">${r.vm.origOnly.length} original variant(s) don’t exist in Odoo.</span>`);
+    if (st === 'conflict') notes.push('<span class="note w">Another original product is linked to the same Odoo product. Skip one or relink it. Neither is written until then.</span>');
+
+    let head, body = '';
+    if (r.assigned) {
+      head = `<span class="t mono">${esc(r.assigned)}</span>`;
+      body = `<div class="contrib">${contribChips(r)}</div>`;
+      if (r.vm) body += `<span class="note">${r.vm.matched}/${r.vm.total} variants matched by option values</span>`;
+    } else if (st === 'skipped') {
+      head = '<span class="t">Not written</span>';
+    } else {
+      head = '<span class="t">Not written yet</span>';
+      body = `<span class="note">${st === 'ambiguous' ? 'Choose which Odoo product this belongs to.' : 'Link an Odoo product on the right, or skip it.'}</span>`;
+    }
+    const acts = [];
+    if (r.vm) acts.push(`<button type="button" class="btn" data-act="toggle" data-h="${esc(r.h)}" aria-expanded="${S.open.has(r.h)}">${S.open.has(r.h) ? 'Hide variants' : 'Show variants'}</button>`);
+    if (r.assigned) acts.push(`<button type="button" class="btn" data-act="edit" data-h="${esc(r.h)}">Change match</button>`);
+    if (r.manual) acts.push(`<button type="button" class="btn" data-act="reset" data-h="${esc(r.h)}">Back to automatic</button>`);
+    if (!r.skipped) acts.push(`<button type="button" class="btn" data-act="skip" data-h="${esc(r.h)}">Skip</button>`);
+    return `<div class="card res s-${st}"><div class="top">${head}<span class="pill p-${st}">${LABEL[st]}</span></div>${body}${notes.join('')}<div class="actions">${acts.join('')}</div></div>`;
+  }
+  function detailTable(r) {
+    const optNames = (S.odoo.products.get(r.assigned).optNames.length ? S.odoo.products.get(r.assigned).optNames : r.p.optNames);
+    const rows = r.vm.pairs.map(pr => {
+      const o = pr.orig;
+      return `<tr><td>${esc(pr.od.opts.filter(Boolean).join(' / ') || '—')}</td>
+        <td class="mono ${o ? '' : 'miss'}">${o ? esc(o.sku || '—') : 'no match'}</td>
+        <td>${o && o.vimg ? '✓' : '—'}</td>
+        <td class="mono">${esc(pr.od.sku || '—')}</td><td class="mono">${esc(pr.od.barcode || '—')}</td></tr>`;
+    }).concat(r.vm.origOnly.map(o => `<tr><td>${esc(o.opts.filter(Boolean).join(' / ') || '—')}</td><td class="mono">${esc(o.sku || '—')}</td><td>${o.vimg ? '✓' : '—'}</td><td class="miss" colspan="2">not in Odoo</td></tr>`));
+    return `<div class="detail"><table><thead><tr><th>${esc(optNames.join(' / ') || 'Variant')}</th><th class="o">Original SKU</th><th class="o">Variant photo</th><th class="d">Odoo SKU</th><th class="d">Barcode</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  }
+  function rowHtml(r) {
+    const editing = S.editing.has(r.h);
+    let right;
+    if (r.assigned && !editing) right = odooCard(r.assigned);
+    else if (r.assigned && editing) right = pickerCard(r, true);
+    else if (r.skipped) right = '<div class="card d empty">—</div>';
+    else right = pickerCard(r, r.status === 'ambiguous');
+    return `<div class="row">${origCard(r.p, r.ref.ref)}${resultCard(r)}${right}${r.vm && S.open.has(r.h) ? detailTable(r) : ''}</div>`;
+  }
+  function odooOnlyRow(h) {
+    const p = S.odoo.products.get(h);
+    const inc = S.includeUnmatched;
+    return `<div class="row"><div class="card o empty">No original product found for this one</div>
+      <div class="card res s-odoo"><div class="top"><span class="t mono">${esc(h)}</span><span class="pill p-odoo">${LABEL.odoo}</span></div>
+      <span class="note">${inc ? 'Written unchanged. It stays without photos.' : 'Left out of the file. Turn on “Also include Odoo products with no match” to write it unchanged.'}</span>
+      ${p.images.length ? '' : '<span class="note w">Has no photos in Shopify.</span>'}</div>${odooCard(h)}</div>`;
+  }
+
+  function counts() {
+    const c = { all: 0, merged: 0, review: 0, nomatch: 0, odoo: S.odooOnly.length, skipped: 0 };
+    S.results.forEach(r => { c.all++; c[GROUP[r.status]]++; });
+    c.all += S.odooOnly.length;
+    return c;
+  }
+  function matchesQuery(r) {
+    if (!S.q) return true;
+    const q = S.q.toLowerCase();
+    return [r.h, r.p.title, r.ref.ref, r.assigned].some(x => x && String(x).toLowerCase().includes(q));
+  }
+
+  function render() {
+    const box = $('#results');
+    if (!S.orig || !S.odoo || !S.results) {
+      box.innerHTML = `<div class="empty-state">${!S.orig && !S.odoo ? 'Upload both exports above. The original one on the left, the one taken after the Odoo push on the right.' : !S.orig ? 'Now add the original Shopify export on the left.' : 'Now add the export taken after the Odoo push on the right.'}</div>`;
+      $('#dlFinal').disabled = true; $('#dlReport').disabled = true;
+      $('#dockSum').textContent = 'Upload both CSV files to start.';
+      return;
+    }
+    const c = counts();
+    const total = S.results.length || 1;
+    const seg = (n, col) => `<span style="width:${(n / total) * 100}%;background:${col}"></span>`;
+    const tabs = TABS.map(t => `<button type="button" class="tab" data-tab="${t.id}" aria-pressed="${S.filter === t.id}">${t.color ? `<span class="dot" style="background:${t.color}"></span>` : ''}${t.label} <b>${c[t.id].toLocaleString()}</b></button>`).join('');
+
+    let items = [];
+    S.results.forEach(r => { if ((S.filter === 'all' || GROUP[r.status] === S.filter) && matchesQuery(r)) items.push({ r }); });
+    if (S.filter === 'all' || S.filter === 'odoo') S.odooOnly.forEach(h => {
+      if (!S.q || h.toLowerCase().includes(S.q.toLowerCase())) items.push({ h });
+    });
+    const list = items.slice(0, S.shown).map(it => it.r ? rowHtml(it.r) : odooOnlyRow(it.h)).join('');
+
+    box.innerHTML = `<div class="bar">
+      <div class="meter" role="img" aria-label="${c.merged} merged, ${c.review} need review, ${c.nomatch} without match">
+        ${seg(c.merged, 'var(--out)')}${seg(c.review, 'var(--warn)')}${seg(c.nomatch, 'var(--bad)')}${seg(c.skipped, 'var(--line)')}</div>
+      <div class="filters">${tabs}<input class="search" type="search" id="q" placeholder="Search handle, title or reference" value="${esc(S.q)}" aria-label="Search products"></div>
+    </div>
+    <div class="lanes listhead" style="margin-bottom:4px"><div class="lane-head"><span class="dot o"></span>Original</div><div class="lane-head"><span class="dot r"></span>Result</div><div class="lane-head"><span class="dot d"></span>Odoo</div></div>
+    ${list || '<div class="empty-state">Nothing here with the current filter.</div>'}
+    ${items.length > S.shown ? `<div class="more"><button type="button" class="btn" data-act="more">Show ${Math.min(60, items.length - S.shown)} more of ${(items.length - S.shown).toLocaleString()}</button></div>` : ''}`;
+
+    const q = $('#q');
+    q.addEventListener('input', () => { S.q = q.value; S.shown = 60; const pos = q.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
+
+    S.out = Engine.buildOutput(S.orig, S.odoo, S.results, S.modes, S.includeUnmatched);
+    const pending = c.review - S.results.filter(r => r.status === 'partial').length;
+    $('#dockSum').innerHTML = `<b>${S.out.merged.toLocaleString()}</b> products merged into <b>${S.out.rows.length.toLocaleString()}</b> rows${pending ? ` · <span style="color:var(--warn)">${pending} waiting for your choice</span>` : ''}${c.nomatch ? ` · ${c.nomatch} without match` : ''}`;
+    $('#dlFinal').disabled = !S.out.rows.length;
+    $('#dlReport').disabled = false;
+  }
+
+  /* ---------- interactions ---------- */
+  $('#results').addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-tab]'); if (!b) return;
+    if (b.dataset.tab) { S.filter = b.dataset.tab; S.shown = 60; render(); return; }
+    const h = b.dataset.h, act = b.dataset.act;
+    if (act === 'more') { S.shown += 60; render(); return; }
+    if (act === 'toggle') { S.open.has(h) ? S.open.delete(h) : S.open.add(h); render(); return; }
+    if (act === 'edit') { S.editing.has(h) ? S.editing.delete(h) : S.editing.add(h); render(); return; }
+    if (act === 'skip') { S.manual.set(h, '__skip__'); S.editing.delete(h); resolveAll(); return; }
+    if (act === 'reset') { S.manual.delete(h); S.editing.delete(h); resolveAll(); }
+  });
+  $('#results').addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.act === 'pick' && el.value) { S.manual.set(el.dataset.h, el.value); S.editing.delete(el.dataset.h); resolveAll(); }
+    if (el.dataset.act === 'type') {
+      const v = el.value.trim();
+      if (S.odoo.products.has(v)) { S.manual.set(el.dataset.h, v); S.editing.delete(el.dataset.h); resolveAll(); }
+      else if (v) toast(`“${v}” isn’t a handle in the Odoo file.`, true);
+    }
+  });
+
+  /* ---------- downloads ---------- */
+  const dlPromise = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  let toastTimer;
+  function toast(msg, bad) {
+    const t = $('#toast'); t.textContent = msg; t.className = 'toast ' + (bad ? 'bad' : 'good');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.textContent = ''; }, 6000);
+  }
+  async function save(filename, csv) {
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const dl = await dlPromise;
+    if (dl) {
+      try { await dl.save({ filename, data: blob }); toast(`Saved ${filename}`); }
+      catch (err) {
+        const code = err && err.code;
+        if (code === 'declined') toast('Download cancelled.', true);
+        else if (code === 'rate_limited') toast('A save prompt is already open. Finish that one first.', true);
+        else toast('Downloads aren’t available in this view. Open the page on claude.ai to save the file.', true);
+      }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $('#dlFinal').addEventListener('click', () => {
+    if (!S.out) return;
+    const csv = Papa.unparse({ fields: S.out.headers, data: S.out.rows.map(r => S.out.headers.map(h => r[h] == null ? '' : r[h])) });
+    save('finalproductlist.csv', csv);
+  });
+  $('#dlReport').addEventListener('click', () => {
+    if (!S.results) return;
+    const fields = ['Original handle', 'Original title', 'Reference', 'Found via', 'Status', 'Odoo handle', 'Variants matched', 'Photos', 'Note'];
+    const data = S.results.map(r => [r.h, r.p.title, r.ref.ref.toUpperCase(), r.manual ? 'manual' : r.cand.how, LABEL[r.status],
+      r.assigned || (r.cand.c.length > 1 ? r.cand.c.join(' | ') : ''), r.vm ? `${r.vm.matched}/${r.vm.total}` : '', r.p.images.length, r.ref.note || '']);
+    S.odooOnly.forEach(h => data.push(['', '', '', '', LABEL.odoo, h, '', '', 'No original product found']));
+    save('match-report.csv', Papa.unparse({ fields, data }));
+  });
+
+  renderChips();
+  render();
+})();
+
+</script>
+</body>
+</html>
