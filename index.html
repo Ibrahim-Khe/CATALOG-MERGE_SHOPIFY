@@ -90,6 +90,8 @@ header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
 .chip.lock svg{width:11px;height:11px;color:var(--odoo)}
 .toggle{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer}
 .toggle input{margin-top:3px;accent-color:var(--out)}
+#aliases{width:100%;resize:vertical;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 9px;font-family:var(--mono);font-size:13px;line-height:1.45}
+#aliasCount:empty{display:none}
 .legend{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
 
 /* summary + filters */
@@ -211,6 +213,12 @@ details.guide li{margin:5px 0}
           <h3>Always kept from Odoo</h3>
         </div>
         <div class="chips" id="lockChips"></div>
+        <div>
+          <h3>Option values that are named differently</h3>
+          <p class="sub" style="margin-top:2px">Abbreviations like L-Grey = Light Grey, D.Brown = Dark Brown and 2XL = XXL are matched automatically. Add any others here, one per line.</p>
+        </div>
+        <textarea id="aliases" rows="3" spellcheck="false" placeholder="Khaki = Olive&#10;Bordo = Burgundy" aria-label="Option value mappings, one per line"></textarea>
+        <span class="note" id="aliasCount" style="margin-top:-8px"></span>
         <label class="toggle"><input type="checkbox" id="incUnmatched"> <span>Also include Odoo products with no match, unchanged</span></label>
       </div>
     </div>
@@ -281,8 +289,52 @@ const Engine = (() => {
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function isDefaultOpt(v) { const s = slug(v); return !s || s === 'default-title' || s === 'default'; }
-  function optCanon(v) { const c = slug(v).replace(/-/g, ''); const g = synMap[c]; return g ? g[0] : c; }
+  // "L-Grey", "Lt Grey", "Light gray" → light grey · "D.Brown", "Dk Brown" → dark brown
+  const PREFIX = { l: 'light', lt: 'light', lgt: 'light', light: 'light', d: 'dark', dk: 'dark', drk: 'dark', dark: 'dark', med: 'medium', md: 'medium', medium: 'medium' };
+  const TOKSYN = { gray: 'grey' };
+  let ALIASES = new Map();
+  function tokens(v) {
+    const t = slug(v).split('-').filter(Boolean).map(x => TOKSYN[x] || x);
+    if (t.length > 1 && PREFIX[t[0]]) t[0] = PREFIX[t[0]];
+    return t;
+  }
+  function baseCanon(v) { const c = tokens(v).join(''); const g = synMap[c]; return g ? g[0] : c; }
+  function optCanon(v) { const c = baseCanon(v); return ALIASES.get(c) || c; }
   function variantKey(opts) { return opts.filter(v => !isDefaultOpt(v)).map(optCanon).sort().join('|'); }
+  // Lines like "L-Grey = Light Grey". Returns the number of valid lines.
+  function setAliases(text) {
+    ALIASES = new Map();
+    let n = 0;
+    String(text || '').split(/\r?\n/).forEach(line => {
+      const m = line.split(/=|→|->/);
+      if (m.length !== 2) return;
+      const a = baseCanon(m[0]), b = baseCanon(m[1]);
+      if (!a || !b) return;
+      ALIASES.set(a, b); ALIASES.set(b, b); n++;
+    });
+    return n;
+  }
+  function isSubseq(short, long) { let i = 0; for (const ch of long) if (ch === short[i]) i++; return i === short.length; }
+  // Abbreviation: same number of words, each word equal or an abbreviation of the other (same first letter, letters in order).
+  function abbrevMatch(x, y) {
+    if (optCanon(x) === optCanon(y)) return true;
+    const a = tokens(x), b = tokens(y);
+    if (a.length !== b.length || !a.length) return false;
+    if (a.length === 1 && Math.min(a[0].length, b[0].length) < 3) return false;
+    return a.every((t, i) => {
+      const u = b[i];
+      if (t === u) return true;
+      if (/\d/.test(t) || /\d/.test(u)) return false;
+      const [s, l] = t.length <= u.length ? [t, u] : [u, t];
+      return s[0] === l[0] && isSubseq(s, l);
+    });
+  }
+  function optsCompatible(oa, ob) {
+    const a = oa.filter(v => !isDefaultOpt(v)), b = ob.filter(v => !isDefaultOpt(v));
+    if (a.length !== b.length) return false;
+    const perms = arr => arr.length <= 1 ? [arr] : arr.flatMap((x, i) => perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map(p => [x, ...p]));
+    return perms(b).some(p => a.every((v, i) => abbrevMatch(v, p[i])));
+  }
 
   function resolveCols(headers) {
     const cols = {};
@@ -429,27 +481,34 @@ const Engine = (() => {
   }
 
   function matchVariants(orig, od) {
-    const byKey = new Map();
-    orig.variants.forEach(v => { if (!byKey.has(v.key)) byKey.set(v.key, v); });
+    const ok = orig.variants.map(v => ({ v, key: variantKey(v.opts) }));
+    const dk = od.variants.map(v => ({ v, key: variantKey(v.opts) }));
     const used = new Set();
-    const pairs = od.variants.map(ov => {
-      let m = byKey.get(ov.key);
-      if (m && used.has(m)) m = null;
-      if (!m && orig.variants.length === 1 && od.variants.length === 1) m = orig.variants[0];
-      if (!m && ov.key) {
-        // looser: one side has an extra option (e.g. Material) — accept a unique subset match
-        const parts = ov.key.split('|');
-        const loose = orig.variants.filter(v => !used.has(v) && v.key && (
-          v.key.split('|').every(x => parts.includes(x)) || parts.every(x => v.key.split('|').includes(x))));
-        if (loose.length === 1) m = loose[0];
-      }
-      if (m) used.add(m);
-      return { od: ov, orig: m || null };
+    const res = dk.map(() => null);
+    const fuzzy = dk.map(() => false);
+    const byKey = new Map();
+    ok.forEach(o => { if (!byKey.has(o.key)) byKey.set(o.key, o.v); });
+    dk.forEach((d, i) => { const m = byKey.get(d.key); if (m && !used.has(m)) { res[i] = m; used.add(m); } });
+    if (ok.length === 1 && dk.length === 1 && !res[0]) { res[0] = ok[0].v; used.add(ok[0].v); }
+    // abbreviations: L-GREY ↔ LIGHT GREY, D.Brown ↔ Dark Brown, Nvy ↔ Navy
+    dk.forEach((d, i) => {
+      if (res[i]) return;
+      const c = ok.filter(o => !used.has(o.v) && optsCompatible(d.v.opts, o.v.opts));
+      if (c.length === 1) { res[i] = c[0].v; used.add(c[0].v); fuzzy[i] = true; }
     });
+    // one side has an extra option (e.g. Material): accept a unique subset match
+    dk.forEach((d, i) => {
+      if (res[i] || !d.key) return;
+      const parts = d.key.split('|');
+      const c = ok.filter(o => !used.has(o.v) && o.key && (o.key.split('|').every(x => parts.includes(x)) || parts.every(x => o.key.split('|').includes(x))));
+      if (c.length === 1) { res[i] = c[0].v; used.add(c[0].v); fuzzy[i] = true; }
+    });
+    const pairs = dk.map((d, i) => ({ od: d.v, orig: res[i], fuzzy: fuzzy[i] }));
     return {
       pairs,
       matched: pairs.filter(p => p.orig).length,
-      total: od.variants.length,
+      fuzzy: fuzzy.filter(Boolean).length,
+      total: dk.length,
       origOnly: orig.variants.filter(v => !used.has(v))
     };
   }
@@ -487,7 +546,7 @@ const Engine = (() => {
       else {
         r.vm = matchVariants(r.p, odoo.products.get(r.assigned));
         if (counts.get(r.assigned) > 1) r.status = 'conflict';
-        else if (r.vm.matched < r.vm.total || r.vm.origOnly.length) r.status = 'partial';
+        else if (r.vm.origOnly.length) r.status = 'partial';
         else r.status = 'matched';
       }
     });
@@ -557,7 +616,7 @@ const Engine = (() => {
     return { headers, rows: out, merged };
   }
 
-  return { FIELDS, parseCatalog, analyse, resolve, buildOutput, extractRef, stripOptions, slug };
+  return { FIELDS, setAliases, optCanon, matchVariants, parseCatalog, analyse, resolve, buildOutput, extractRef, stripOptions, slug };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 
@@ -579,6 +638,8 @@ function makeSamples() {
     { name: 'Cap', ref: 'TP', o1: 'Size', vals: [['One Size']], skuOrder: 's', imgs: 1, type: 'Accessories', price: '19.00' },
     { name: 'Joggers', ref: 'JG-5510', o1: 'Color', o2: 'Size', vals: [['Grey', 'S'], ['Grey', 'XL']], skuOrder: 's', imgs: 2, type: 'Pants', price: '39.00' },
     { name: 'Wool Scarf', ref: 'WS77120', o1: 'Color', vals: [['Camel'], ['Black']], skuOrder: 'c', imgs: 2, type: 'Accessories', price: '29.00', odooTwice: true },
+    { name: 'Sweatshirt', ref: 'L-83553', o1: 'Size', o2: 'Color', vals: [['S', 'LIGHT GREY'], ['S', 'DARK GREY'], ['XXL', 'LIGHT GREY'], ['XXL', 'DARK GREY'], ['M', 'Dark Brown']], skuOrder: 'cs', imgs: 3, type: 'Sweatshirts', price: '49.00',
+      odooO1: 'Color', odooO2: 'Size', odooVals: [['L-GREY', 'S'], ['D-GRAY', 'S'], ['L-GREY', '2XL'], ['D-GRAY', '2XL'], ['L-GREY', '3XL'], ['D.Brown', 'M']] },
     { name: 'Rain Jacket', ref: 'RJ90001', o1: 'Size', vals: [['M'], ['L']], skuOrder: 's', imgs: 3, type: 'Jackets', price: '120.00', noOdoo: true }
   ];
   const orig = [];
@@ -616,10 +677,11 @@ function makeSamples() {
     const copies = c.odooTwice ? ['-1', '-2'] : [ci % 2 ? '-1' : ''];
     copies.forEach((suffix, k) => {
       const h = `${oh}-${c.ref.toLowerCase()}${suffix}`;
-      c.vals.forEach((v, i) => {
+      (c.odooVals || c.vals).forEach((v, i) => {
+        const n1 = c.odooO1 || c.o1, n2 = c.odooO2 || c.o2;
         const row = {
-          Handle: h, 'Option1 Name': i === 0 ? c.o1 : '', 'Option1 Value': v[0],
-          'Option2 Name': i === 0 && c.o2 ? c.o2 : '', 'Option2 Value': v[1] || '',
+          Handle: h, 'Option1 Name': i === 0 ? n1 : '', 'Option1 Value': v[0],
+          'Option2 Name': i === 0 && n2 ? n2 : '', 'Option2 Value': v[1] || '',
           'Variant SKU': `ODO-${10000 + ci * 100 + i}${k ? 'B' : ''}`, 'Variant Barcode': String(bc++),
           'Variant Price': c.price, 'Variant Inventory Tracker': 'shopify', 'Variant Inventory Qty': 5 + i,
           'Variant Inventory Policy': 'deny', 'Variant Fulfillment Service': 'manual', 'Variant Requires Shipping': 'true',
@@ -677,6 +739,23 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
     const order = ['replace', 'fill', 'off'];
     S.modes[id] = order[(order.indexOf(S.modes[id]) + 1) % order.length];
     renderChips(); render();
+  });
+  const ALIAS_KEY = 'catalog-merge-aliases';
+  const aliasBox = $('#aliases');
+  try { aliasBox.value = localStorage.getItem(ALIAS_KEY) || ''; } catch (e) { /* storage unavailable */ }
+  function applyAliases() {
+    const n = Engine.setAliases(aliasBox.value);
+    $('#aliasCount').textContent = n ? `${n} mapping${n > 1 ? 's' : ''} active` : '';
+  }
+  applyAliases();
+  let aliasTimer;
+  aliasBox.addEventListener('input', () => {
+    clearTimeout(aliasTimer);
+    aliasTimer = setTimeout(() => {
+      try { localStorage.setItem(ALIAS_KEY, aliasBox.value); } catch (e) { /* storage unavailable */ }
+      applyAliases();
+      if (S.orig && S.odoo) analyse();
+    }, 400);
   });
   $('#incUnmatched').addEventListener('change', e => { S.includeUnmatched = e.target.checked; render(); });
 
@@ -808,13 +887,32 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
     out.push(`<span class="c d">stock &amp; price</span>`);
     return out.join('');
   }
+  function fuzzyExample(r) {
+    const p = r.vm.pairs.find(x => x.fuzzy);
+    if (!p) return '';
+    const a = p.od.opts.filter(Boolean), b = p.orig.opts.filter(Boolean);
+    const diff = a.find(v => !b.some(w => Engine.optCanon(w) === Engine.optCanon(v))) || a[0];
+    const other = b.find(w => !a.some(v => Engine.optCanon(w) === Engine.optCanon(v))) || b[0];
+    return `${diff} ↔ ${other}`;
+  }
+  function unmatchedValues(r) {
+    const origVals = new Set();
+    r.p.variants.forEach(v => v.opts.forEach(o => { if (o) origVals.add(Engine.optCanon(o)); }));
+    const out = new Set();
+    r.vm.pairs.filter(x => !x.orig).forEach(x => x.od.opts.forEach(o => { if (o && !origVals.has(Engine.optCanon(o))) out.add(o); }));
+    return [...out];
+  }
   function resultCard(r) {
     const st = r.status;
     const notes = [];
     if (r.ref.note) notes.push(`<span class="note w">${esc(r.ref.note)}</span>`);
     if (r.assigned && r.cand.how && r.cand.how !== 'end of handle' && !r.manual) notes.push(`<span class="note">Found via ${esc(r.cand.how)}${r.cand.usedRef ? ` (${esc(r.cand.usedRef.toUpperCase())})` : ''}. Worth a quick check.</span>`);
     if (r.manual && !r.skipped) notes.push('<span class="note">Linked by you.</span>');
-    if (r.vm && (r.vm.matched < r.vm.total)) notes.push(`<span class="note w">${r.vm.total - r.vm.matched} Odoo variant(s) have no matching original variant, so they get no variant photo.</span>`);
+    if (r.vm && r.vm.fuzzy) notes.push(`<span class="note">${r.vm.fuzzy} variant(s) matched by abbreviation, e.g. ${esc(fuzzyExample(r))}.</span>`);
+    if (r.vm && (r.vm.matched < r.vm.total)) {
+      const vals = unmatchedValues(r);
+      notes.push(`<span class="note w">${r.vm.total - r.vm.matched} Odoo variant(s) have no original variant, so they get no variant photo${vals.length ? `: ${esc(vals.join(', '))}` : ''}.</span>`);
+    }
     if (r.vm && r.vm.origOnly.length) notes.push(`<span class="note w">${r.vm.origOnly.length} original variant(s) don’t exist in Odoo.</span>`);
     if (st === 'conflict') notes.push('<span class="note w">Another original product is linked to the same Odoo product. Skip one or relink it. Neither is written until then.</span>');
 
@@ -837,15 +935,18 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
     return `<div class="card res s-${st}"><div class="top">${head}<span class="pill p-${st}">${LABEL[st]}</span></div>${body}${notes.join('')}<div class="actions">${acts.join('')}</div></div>`;
   }
   function detailTable(r) {
-    const optNames = (S.odoo.products.get(r.assigned).optNames.length ? S.odoo.products.get(r.assigned).optNames : r.p.optNames);
+    const od = S.odoo.products.get(r.assigned);
+    const optNames = od.optNames.length ? od.optNames : r.p.optNames;
+    const opt = v => esc(v.opts.filter(Boolean).join(' / ') || '—');
     const rows = r.vm.pairs.map(pr => {
       const o = pr.orig;
-      return `<tr><td>${esc(pr.od.opts.filter(Boolean).join(' / ') || '—')}</td>
-        <td class="mono ${o ? '' : 'miss'}">${o ? esc(o.sku || '—') : 'no match'}</td>
+      return `<tr><td>${opt(pr.od)}</td>
+        <td class="${o ? '' : 'miss'}">${o ? `${pr.fuzzy ? '<span title="Matched by abbreviation" style="color:var(--warn)">≈ </span>' : ''}${opt(o)}` : 'no match'}</td>
+        <td class="mono">${o ? esc(o.sku || '—') : '—'}</td>
         <td>${o && o.vimg ? '✓' : '—'}</td>
         <td class="mono">${esc(pr.od.sku || '—')}</td><td class="mono">${esc(pr.od.barcode || '—')}</td></tr>`;
-    }).concat(r.vm.origOnly.map(o => `<tr><td>${esc(o.opts.filter(Boolean).join(' / ') || '—')}</td><td class="mono">${esc(o.sku || '—')}</td><td>${o.vimg ? '✓' : '—'}</td><td class="miss" colspan="2">not in Odoo</td></tr>`));
-    return `<div class="detail"><table><thead><tr><th>${esc(optNames.join(' / ') || 'Variant')}</th><th class="o">Original SKU</th><th class="o">Variant photo</th><th class="d">Odoo SKU</th><th class="d">Barcode</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    }).concat(r.vm.origOnly.map(o => `<tr><td class="miss">not in Odoo</td><td>${opt(o)}</td><td class="mono">${esc(o.sku || '—')}</td><td>${o.vimg ? '✓' : '—'}</td><td>—</td><td>—</td></tr>`));
+    return `<div class="detail"><table><thead><tr><th class="d">Odoo variant (${esc(optNames.join(' / ') || 'options')})</th><th class="o">Original variant</th><th class="o">Original SKU</th><th class="o">Variant photo</th><th class="d">Odoo SKU</th><th class="d">Barcode</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   }
   function rowHtml(r) {
     const editing = S.editing.has(r.h);
