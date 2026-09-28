@@ -127,6 +127,8 @@ header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
 .p-matched{background:var(--out);color:var(--surface)}
 .p-partial,.p-ambiguous,.p-conflict{background:var(--warn);color:var(--surface)}
 .p-unmatched,.p-nosku{background:var(--bad);color:var(--surface)}
+.p-draft{background:var(--ink);color:var(--surface)}
+.radios{display:flex;flex-direction:column;gap:6px;margin-top:-6px}
 .p-skipped,.p-odoo{background:var(--line);color:var(--ink)}
 .contrib{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
 .c{font-size:12.5px;border-radius:6px;padding:1px 7px;white-space:nowrap}
@@ -219,7 +221,14 @@ details.guide li{margin:5px 0}
         </div>
         <textarea id="aliases" rows="3" spellcheck="false" placeholder="Khaki = Olive&#10;Bordo = Burgundy" aria-label="Option value mappings, one per line"></textarea>
         <span class="note" id="aliasCount" style="margin-top:-8px"></span>
-        <label class="toggle"><input type="checkbox" id="incUnmatched"> <span>Also include Odoo products with no match, unchanged</span></label>
+        <div>
+          <h3>Odoo products with no match</h3>
+        </div>
+        <div class="radios" role="radiogroup" aria-label="Odoo products with no match">
+          <label class="toggle"><input type="radio" name="unmatched" value="draft" checked> <span><b>Draft if no photos</b>, otherwise keep as is</span></label>
+          <label class="toggle"><input type="radio" name="unmatched" value="keep"> <span>Keep all as they are</span></label>
+          <label class="toggle"><input type="radio" name="unmatched" value="exclude"> <span>Leave them out of the file</span></label>
+        </div>
       </div>
     </div>
     <div>
@@ -554,7 +563,9 @@ const Engine = (() => {
     return { counts, odooOnly };
   }
 
-  function buildOutput(orig, odoo, results, modes, includeUnmatched) {
+  // unmatchedMode for Odoo products with no original: 'draft' (no photos → Status draft, with photos → unchanged), 'keep' (all unchanged), 'exclude'
+  function hasPhotos(p) { return p.images.length > 0 || p.variants.some(v => v.vimg); }
+  function buildOutput(orig, odoo, results, modes, unmatchedMode) {
     const headers = odoo.headers.slice();
     const oc = Object.assign({}, odoo.cols);
     const ensure = key => {
@@ -584,11 +595,23 @@ const Engine = (() => {
     };
 
     const out = [];
-    let merged = 0;
+    let merged = 0, drafted = 0, unchanged = 0;
+    // Odoo products that an unresolved original might still be linked to: not written until you choose
+    const pending = new Set();
+    results.forEach(r => { if (r.status === 'ambiguous') r.cand.c.forEach(c => pending.add(c)); });
     odoo.order.forEach(h => {
       const op = odoo.products.get(h);
       const r = byOdoo.get(h);
-      if (!r) { if (includeUnmatched) op.rows.forEach(row => out.push(Object.assign({}, row))); return; }
+      if (!r) {
+        if (unmatchedMode === 'exclude' || pending.has(h)) return;
+        const rows = op.rows.map(row => Object.assign({}, row));
+        if (unmatchedMode === 'draft' && !hasPhotos(op)) {
+          rows[0][ensure('status')] = 'draft';
+          drafted++;
+        } else unchanged++;
+        rows.forEach(row => out.push(row));
+        return;
+      }
       merged++;
       const copies = new Map(op.rows.map(row => [row, Object.assign({}, row)]));
       const first = copies.get(op.rows[0]);
@@ -613,10 +636,10 @@ const Engine = (() => {
       }
       rows.forEach(row => out.push(row));
     });
-    return { headers, rows: out, merged };
+    return { headers, rows: out, merged, drafted, unchanged };
   }
 
-  return { FIELDS, setAliases, optCanon, matchVariants, parseCatalog, analyse, resolve, buildOutput, extractRef, stripOptions, slug };
+  return { FIELDS, hasPhotos, setAliases, optCanon, matchVariants, parseCatalog, analyse, resolve, buildOutput, extractRef, stripOptions, slug };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 
@@ -693,6 +716,7 @@ function makeSamples() {
     });
   });
   // An Odoo product with no original counterpart
+  odoo.push({ Handle: 'tote-bag-tb210', Title: 'Tote Bag TB210', 'Variant SKU': 'ODO-99002', 'Variant Barcode': '5901234199990', 'Variant Price': '15.00', 'Option1 Name': 'Title', 'Option1 Value': 'Default Title', 'Image Src': 'https://cdn.shopify.com/s/files/1/0000/0001/files/tote-bag.jpg', 'Image Position': 1, Status: 'active' });
   odoo.push({ Handle: 'gift-box-gb500', Title: 'Gift Box GB500', 'Variant SKU': 'ODO-99001', 'Variant Barcode': String(bc++), 'Variant Price': '9.00', 'Option1 Name': 'Title', 'Option1 Value': 'Default Title', Status: 'active' });
   function slugish(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
   return { orig: toCsv(orig), odoo: toCsv(odoo) };
@@ -704,7 +728,7 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = {
     orig: null, odoo: null, origName: '', odooName: '', results: null, odooOnly: [],
-    manual: new Map(), modes: {}, includeUnmatched: false, filter: 'all', q: '', shown: 60,
+    manual: new Map(), modes: {}, unmatchedMode: 'draft', filter: 'all', q: '', shown: 60,
     open: new Set(), editing: new Set(), out: null
   };
   Engine.FIELDS.forEach(f => { S.modes[f.id] = f.def; });
@@ -757,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
       if (S.orig && S.odoo) analyse();
     }, 400);
   });
-  $('#incUnmatched').addEventListener('change', e => { S.includeUnmatched = e.target.checked; render(); });
+  document.querySelectorAll('input[name="unmatched"]').forEach(el => el.addEventListener('change', () => { if (el.checked) { S.unmatchedMode = el.value; render(); } }));
 
   /* ---------- loading files ---------- */
   function setupDrop(zone, input, which) {
@@ -957,13 +981,20 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
     else right = pickerCard(r, r.status === 'ambiguous');
     return `<div class="row">${origCard(r.p, r.ref.ref)}${resultCard(r)}${right}${r.vm && S.open.has(r.h) ? detailTable(r) : ''}</div>`;
   }
+  function odooOnlyFate(p) {
+    if (S.results.some(r => r.status === 'ambiguous' && r.cand.c.includes(p.handle))) return { pill: 'Waiting for your choice', cls: 'p-ambiguous', note: 'An original product may belong to this one. It’s not written until you pick in that row. The one you don’t pick follows the rule below.' };
+    if (S.unmatchedMode === 'exclude') return { pill: 'Left out', cls: 'p-odoo', note: 'Not written to the file. Shopify keeps it as it is now.' };
+    if (S.unmatchedMode === 'draft' && !Engine.hasPhotos(p)) return { pill: 'Set to Draft', cls: 'p-draft', note: 'No photos, so it’s written with Status = draft and won’t show in the store after the import.' };
+    return { pill: 'Stays as is', cls: 'p-odoo', note: Engine.hasPhotos(p) ? 'Has its own photos, so it’s written unchanged and keeps its status.' : 'Written unchanged, without photos.' };
+  }
   function odooOnlyRow(h) {
     const p = S.odoo.products.get(h);
-    const inc = S.includeUnmatched;
+    const f = odooOnlyFate(p);
+    const st = S.odoo.cols.status ? odooVal(p, 'status') : '';
     return `<div class="row"><div class="card o empty">No original product found for this one</div>
-      <div class="card res s-odoo"><div class="top"><span class="t mono">${esc(h)}</span><span class="pill p-odoo">${LABEL.odoo}</span></div>
-      <span class="note">${inc ? 'Written unchanged. It stays without photos.' : 'Left out of the file. Turn on “Also include Odoo products with no match” to write it unchanged.'}</span>
-      ${p.images.length ? '' : '<span class="note w">Has no photos in Shopify.</span>'}</div>${odooCard(h)}</div>`;
+      <div class="card res s-odoo"><div class="top"><span class="t mono">${esc(h)}</span><span class="pill ${f.cls}">${f.pill}</span></div>
+      <span class="note">${f.note}</span>
+      <span class="meta note">${photosHtml(p.images.length)}${st ? ` · status now: ${esc(st)}` : ''}</span></div>${odooCard(h)}</div>`;
   }
 
   function counts() {
@@ -1010,9 +1041,9 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
     const q = $('#q');
     q.addEventListener('input', () => { S.q = q.value; S.shown = 60; const pos = q.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
 
-    S.out = Engine.buildOutput(S.orig, S.odoo, S.results, S.modes, S.includeUnmatched);
+    S.out = Engine.buildOutput(S.orig, S.odoo, S.results, S.modes, S.unmatchedMode);
     const pending = c.review - S.results.filter(r => r.status === 'partial').length;
-    $('#dockSum').innerHTML = `<b>${S.out.merged.toLocaleString()}</b> products merged into <b>${S.out.rows.length.toLocaleString()}</b> rows${pending ? ` · <span style="color:var(--warn)">${pending} waiting for your choice</span>` : ''}${c.nomatch ? ` · ${c.nomatch} without match` : ''}`;
+    $('#dockSum').innerHTML = `<b>${S.out.merged.toLocaleString()}</b> products merged into <b>${S.out.rows.length.toLocaleString()}</b> rows${pending ? ` · <span style="color:var(--warn)">${pending} waiting for your choice</span>` : ''}${S.out.drafted ? ` · <b>${S.out.drafted}</b> set to draft` : ''}${c.nomatch ? ` · ${c.nomatch} without match` : ''}`;
     $('#dlFinal').disabled = !S.out.rows.length;
     $('#dlReport').disabled = false;
   }
@@ -1070,10 +1101,10 @@ if (typeof module !== 'undefined') module.exports = makeSamples;
   });
   $('#dlReport').addEventListener('click', () => {
     if (!S.results) return;
-    const fields = ['Original handle', 'Original title', 'Reference', 'Found via', 'Status', 'Odoo handle', 'Variants matched', 'Photos', 'Note'];
+    const fields = ['Original handle', 'Original title', 'Reference', 'Found via', 'Status', 'Odoo handle', 'Variants matched', 'Photos', 'Note', 'In final file'];
     const data = S.results.map(r => [r.h, r.p.title, r.ref.ref.toUpperCase(), r.manual ? 'manual' : r.cand.how, LABEL[r.status],
-      r.assigned || (r.cand.c.length > 1 ? r.cand.c.join(' | ') : ''), r.vm ? `${r.vm.matched}/${r.vm.total}` : '', r.p.images.length, r.ref.note || '']);
-    S.odooOnly.forEach(h => data.push(['', '', '', '', LABEL.odoo, h, '', '', 'No original product found']));
+      r.assigned || (r.cand.c.length > 1 ? r.cand.c.join(' | ') : ''), r.vm ? `${r.vm.matched}/${r.vm.total}` : '', r.p.images.length, r.ref.note || '', r.status === 'matched' || r.status === 'partial' ? 'merged' : 'no']);
+    S.odooOnly.forEach(h => { const p = S.odoo.products.get(h); data.push(['', '', '', '', LABEL.odoo, h, '', p.images.length, 'No original product found', odooOnlyFate(p).pill]); });
     save('match-report.csv', Papa.unparse({ fields, data }));
   });
 
